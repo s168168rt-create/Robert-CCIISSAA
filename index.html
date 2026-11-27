@@ -369,8 +369,8 @@ function syncHead(){
 const NAV=[
  {k:'home',  i:'🏠',t:'首頁'},
  {k:'start', i:'🧭',t:'新手上路'},
- {k:'learn', i:'📘',t:'教材重點'},
- {k:'map',   i:'🗺️',t:'心智圖'},
+ {k:'video', i:'🎬',t:'影片教材'},
+ {k:'map',   i:'🗺️',t:'心智圖 × 教材'},
  {k:'drill', i:'✍️',t:'刷題練習'},
  {k:'ai',    i:'🤖',t:'生成式 AI'},
  {k:'exam',  i:'⏱️',t:'模擬考試'},
@@ -378,7 +378,6 @@ const NAV=[
  {k:'stats', i:'📊',t:'學習統計'},
  {k:'gloss', i:'📖',t:'中英名詞表'},
  {k:'ctrl',  i:'🧩',t:'控制類型練習'},
- {k:'video', i:'🎬',t:'影片教材'},
  {k:'remind',i:'⚠️',t:'考試提醒'},
  {k:'set',   i:'⚙️',t:'設定'},
 ];
@@ -393,13 +392,13 @@ function renderNav(){
   NAV.slice(7).forEach(n=>h+=`<a class="${RT.v===n.k?'on':''}" onclick="go('${n.k}')"><em>${n.i}</em>${tw(n.t)}</a>`);
   s.innerHTML=h;
   const tb=$('#tabbar');
-  const tdef=[['home','🏠','首頁'],['map','🗺️','心智圖'],['drill','✍️','刷題'],['exam','⏱️','模擬考'],['more','⋯','更多']];
+  const tdef=[['home','🏠','首頁'],['map','🗺️','心智圖·教材'],['drill','✍️','刷題'],['exam','⏱️','模擬考'],['more','⋯','更多']];
   tb.innerHTML=tdef.map(([k,i,t])=>`<a class="${RT.v===k||(k==='more'&&!TABS.includes(RT.v))?'on':''}" onclick="go('${k}')"><em>${i}</em>${tw(t)}</a>`).join('');
 }
 function render(){
   renderNav();
   const v=$('#view');
-  const f={home:vHome,start:vStart,map:vMap,learn:vLearn,topic:vTopic,drill:vDrill,quiz:vQuiz,ai:vAI,
+  const f={home:vHome,start:vStart,map:vMap,learn:vMap,topic:vTopic,drill:vDrill,quiz:vQuiz,ai:vAI,
            exam:vExam,examrun:vExamRun,result:vResult,wrong:vWrong,stats:vStats,gloss:vGloss,
            ctrl:vCtrl,video:vVideo,remind:vRemind,set:vSet,more:vMore}[RT.v]||vHome;
   v.innerHTML='';
@@ -739,7 +738,7 @@ function vHome(){
   h+=`</div>
   <h2>${tw('快速入口')}</h2>
   <div class="grid g3">
-   <button class="card" style="text-align:left" onclick="go('map')"><b>🗺️ ${tw('考綱心智圖')}</b><div class="xs mut">${tw('5 領域 / 60 主題 / 43 項任務')}</div></button>
+   <button class="card" style="text-align:left" onclick="go('map')"><b>🗺️ ${tw('心智圖 × 教材重點')}</b><div class="xs mut">${tw('5 領域 / 60 主題，展開即讀教材')}</div></button>
    <button class="card" style="text-align:left" onclick="go('ai')"><b>🤖 ${tw('生成式 AI 專區')}</b><div class="xs mut">${AIQ.length} ${tw('題模擬試題（今年有考）')}</div></button>
    <button class="card" style="text-align:left" onclick="go('gloss')"><b>📖 ${tw('中英名詞表')}</b><div class="xs mut">${GLOSS.length} ${tw('條 ISACA 官方對照')}</div></button>
    <button class="card" style="text-align:left" onclick="go('ctrl')"><b>🧩 ${tw('控制類型練習')}</b><div class="xs mut">${tw('管理／技術／物理 × 六大功能')}</div></button>
@@ -781,14 +780,55 @@ function planView(){
    </table>
    <div class="sm mut">${tw('預估可完成約')} <b>${total}</b> ${tw('題次（題庫共')} ${BANK.length} ${tw('題，建議至少完整走過 D4、D5 全部題目）')}</div></div>`;
 }
-/* ---------- 心智圖 ---------- */
+/* ---------- 心智圖 × 教材重點（合併） ---------- */
+function topicInner(c){
+  const t=SYL.topics[c]; if(!t)return '';
+  const d=+c[1];
+  const vids=(SYL.videos||[]).concat(VID).filter(v=>v.topic===c);
+  const pool=BANK.filter(q=>topicOf(q)===c);
+  const dc={easy:0,medium:0,hard:0}; pool.forEach(q=>dc[q.f]++);
+  let h=`<div style="padding:4px 2px 2px">
+   <div class="xs mut" style="margin-bottom:6px">${esc(t.en)}　|　P.${t.p}　|　${t.kp} KP　|　${tw('建議')} ${t.m}　|　${tw('官方題數')} ${t.q}</div>
+   <div class="card" style="box-shadow:none"><b>📌 ${tw('必懂要點')}</b><ul class="pt">${t.pt.map(x=>`<li>${md(tw(x))}</li>`).join('')}</ul></div>
+   <div class="card" style="box-shadow:none;border-left:4px solid var(--gold)"><b>💡 ${tw('考點提示')}</b><p style="margin-bottom:0">${md(tw(t.tip))}</p></div>
+   <div class="card" style="box-shadow:none"><b>🔤 ${tw('中英關鍵字')}</b><div class="kw">${t.kw.map(k=>`<span>${tw(k[0])} <b>${esc(k[1])}</b></span>`).join('')}</div></div>`;
+  if(SYL.vnote&&SYL.vnote[c]){
+    const v=SYL.vnote[c];
+    h+=`<details class="mnode" style="border-left:4px solid var(--acc2)"><summary>🎬 ${tw(v.title)}</summary><div class="mbody">`;
+    v.sec.forEach(s=>{
+      h+=`<h4 style="margin:10px 0 6px">${tw(s.h)}</h4><ul class="pt">${s.b.map(x=>`<li>${md(tw(x))}</li>`).join('')}</ul>`;
+      if(s.tbl)h+=`<table class="t"><tr>${s.tbl.head.map(x=>`<th>${tw(x)}</th>`).join('')}</tr>
+        ${s.tbl.rows.map(r=>`<tr>${r.map(x=>`<td>${tw(x)}</td>`).join('')}</tr>`).join('')}</table>`;
+    });
+    h+='</div></details>';
+  }
+  if(vids.length){
+    h+=`<div class="vlist" style="margin-top:8px">`;
+    vids.forEach(v=>h+=`<a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><em>▶</em><span><b>${esc(v.t)}</b><small>${esc(v.src||'YouTube')}</small></span></a>`);
+    h+='</div>';
+  }
+  h+=`<div class="row" style="margin-top:10px">
+    <span class="chip easy">${tw('易')} ${dc.easy}</span><span class="chip medium">${tw('中')} ${dc.medium}</span><span class="chip hard">${tw('難')} ${dc.hard}</span>
+   </div>
+   <div class="row" style="margin-top:8px">
+    <button class="btn pri sm" onclick="FIL.topic='${c}';FIL.d=${d};FIL.diff='all';FIL.only='all';sFil();startSession(pickN(poolOf(FIL),20),'drill')">${tw('練 20 題')}</button>
+    <button class="btn sm" onclick="FIL.topic='${c}';FIL.d=${d};FIL.diff='easy';FIL.only='all';sFil();startSession(pickN(poolOf(FIL),15),'drill')">${tw('易')}</button>
+    <button class="btn sm" onclick="FIL.topic='${c}';FIL.d=${d};FIL.diff='medium';FIL.only='all';sFil();startSession(pickN(poolOf(FIL),15),'drill')">${tw('中')}</button>
+    <button class="btn sm" onclick="FIL.topic='${c}';FIL.d=${d};FIL.diff='hard';FIL.only='all';sFil();startSession(pickN(poolOf(FIL),15),'drill')">${tw('難')}</button>
+    <button class="btn sm" onclick="go('topic',{code:'${c}'})">${tw('單頁開啟')}</button>
+   </div></div>`;
+  return h;
+}
 function vMap(p){
   const only=p&&p.d?+p.d:0;
-  let h=`<h1>🗺️ ${tw('CISA 考綱心智圖')}</h1>
-  <p class="mut sm">${tw('點開領域 → 看 A／B 兩大節 → 點主題進入教材重點與該主題題目。⭐ 為核心章節（領域 4、5 合計 52%）。')}</p>
+  let h=`<h1>🗺️ ${tw('心智圖 × 教材重點')}</h1>
+  <p class="mut sm">${tw('考綱架構與教材已合併：點開領域 → A／B 兩大節 → <b>直接展開主題即可讀教材</b>（要點、考點提示、中英關鍵字、影片與練習）。⭐ 為核心章節（領域 4、5 合計 52%）。')}</p>
   <div class="row" style="margin-bottom:10px">
    <span class="chip ${!only?'on':''}" onclick="go('map')">${tw('全部')}</span>
    ${[1,2,3,4,5].map(d=>`<span class="chip ${only===d?'on':''}" onclick="go('map',{d:${d}})">D${d}${SYL.dom[d].core?'⭐':''}</span>`).join('')}
+   <span class="hdsp"></span>
+   <span class="chip" onclick="document.querySelectorAll('#view details').forEach(x=>x.open=true)">${tw('全部展開')}</span>
+   <span class="chip" onclick="document.querySelectorAll('#view details.tnode').forEach(x=>x.open=false)">${tw('收合教材')}</span>
   </div><div class="mm">`;
   [1,2,3,4,5].forEach(d=>{
     if(only&&d!==only)return;
@@ -809,12 +849,13 @@ function vMap(p){
       codes.forEach(c=>{
         const t=SYL.topics[c], n=BANK.filter(q=>topicOf(q)===c).length;
         const seen=BANK.filter(q=>topicOf(q)===c&&qStat(q.i).n).length;
-        h+=`<button class="mtopic" onclick="go('topic',{code:'${c}'})">
-          <span class="mc">${c}</span>
-          <span class="mt"><b>${tw(t.zh)}</b><small>${esc(t.en)}</small>
-           <small>P.${t.p}・${t.kp} KP・${tw('建議')} ${t.m}</small></span>
-          <span class="mq">${tw('官方')} ${t.q}${tw('題')}<br>${tw('題庫')} ${n}<br>${seen?`<b style="color:var(--ok)">${tw('已練')} ${seen}</b>`:`<span class="mut">${tw('未練')}</span>`}</span>
-        </button>`;
+        const hasV=(SYL.videos||[]).concat(VID).some(v=>v.topic===c);
+        h+=`<details class="mnode tnode"><summary style="padding:9px 11px;font-weight:600">
+          <span class="mc" style="color:var(--mut);font-size:11px;font-weight:800">${c}</span>
+          <span class="mt" style="flex:1;min-width:0"><b style="font-size:14.5px">${tw(t.zh)}</b>
+           <small class="mut" style="display:block;font-size:11.5px">${esc(t.en)}</small></span>
+          <span class="mq xs mut" style="text-align:right;white-space:nowrap">${hasV?'🎬 ':''}${n} ${tw('題')}<br>${seen?`<b style="color:var(--ok)">${tw('已練')} ${seen}</b>`:tw('未練')}</span>
+         </summary><div class="mbody">${topicInner(c)}</div></details>`;
       });
       h+='</div></details>';
     });
