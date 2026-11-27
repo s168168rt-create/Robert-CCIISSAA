@@ -371,25 +371,26 @@ const NAV=[
  {k:'start', i:'🧭',t:'新手上路'},
  {k:'video', i:'🎬',t:'影片教材'},
  {k:'map',   i:'🗺️',t:'心智圖 × 教材'},
+ {k:'gloss', i:'📖',t:'中英名詞表'},
+ {k:'ctrl',  i:'🧩',t:'控制類型練習'},
  {k:'drill', i:'✍️',t:'刷題練習'},
  {k:'ai',    i:'🤖',t:'生成式 AI'},
  {k:'exam',  i:'⏱️',t:'模擬考試'},
  {k:'wrong', i:'🔁',t:'錯題本'},
  {k:'stats', i:'📊',t:'學習統計'},
- {k:'gloss', i:'📖',t:'中英名詞表'},
- {k:'ctrl',  i:'🧩',t:'控制類型練習'},
  {k:'remind',i:'⚠️',t:'考試提醒'},
  {k:'set',   i:'⚙️',t:'設定'},
 ];
+const NAV_MAIN=9; // 前 9 項為「主要」，其後為「複習工具」
 const TABS=['home','map','drill','exam','more'];
 let RT={v:'home',p:{}};
 function go(v,p){ RT={v:v,p:p||{}}; location.hash='#'+v+(p&&p.code?('/'+p.code):(p&&p.d?('/d'+p.d):'')); window.scrollTo(0,0); render(); }
 function renderNav(){
   const s=$('#sidenav');
   let h='<div class="grp">主要</div>';
-  NAV.slice(0,7).forEach(n=>h+=`<a class="${RT.v===n.k?'on':''}" onclick="go('${n.k}')"><em>${n.i}</em>${tw(n.t)}</a>`);
+  NAV.slice(0,NAV_MAIN).forEach(n=>h+=`<a class="${RT.v===n.k?'on':''}" onclick="go('${n.k}')"><em>${n.i}</em>${tw(n.t)}</a>`);
   h+='<div class="grp">複習工具</div>';
-  NAV.slice(7).forEach(n=>h+=`<a class="${RT.v===n.k?'on':''}" onclick="go('${n.k}')"><em>${n.i}</em>${tw(n.t)}</a>`);
+  NAV.slice(NAV_MAIN).forEach(n=>h+=`<a class="${RT.v===n.k?'on':''}" onclick="go('${n.k}')"><em>${n.i}</em>${tw(n.t)}</a>`);
   s.innerHTML=h;
   const tb=$('#tabbar');
   const tdef=[['home','🏠','首頁'],['map','🗺️','心智圖·教材'],['drill','✍️','刷題'],['exam','⏱️','模擬考'],['more','⋯','更多']];
