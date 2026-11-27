@@ -381,7 +381,7 @@ const NAV=[
  {k:'remind',i:'⚠️',t:'考試提醒'},
  {k:'set',   i:'⚙️',t:'設定'},
 ];
-const NAV_MAIN=9; // 前 9 項為「主要」，其後為「複習工具」
+const NAV_MAIN=6; // 前 6 項為「主要」，其後為「複習工具」
 const TABS=['home','map','drill','exam','more'];
 let RT={v:'home',p:{}};
 function go(v,p){ RT={v:v,p:p||{}}; location.hash='#'+v+(p&&p.code?('/'+p.code):(p&&p.d?('/d'+p.d):'')); window.scrollTo(0,0); render(); }
