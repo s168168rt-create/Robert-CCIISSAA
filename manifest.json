@@ -1,0 +1,56 @@
+{
+  "name": "CISA 國際資訊系統稽核師 備考系統",
+  "short_name": "CISA 備考",
+  "description": "CISA 考試與複習系統：考綱心智圖、繁／簡／英三語對照、難中易模式、生成式 AI 模擬試題、全真模擬考與 Word 錯題檢討報告，離線可用。",
+  "lang": "zh-Hant",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "/cisa-review/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "categories": ["education", "productivity", "books"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icons/favicon-16.png", "sizes": "16x16", "type": "image/png" },
+    { "src": "icons/favicon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "icons/icon-72.png", "sizes": "72x72", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-96.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-128.png", "sizes": "128x128", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-144.png", "sizes": "144x144", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-152.png", "sizes": "152x152", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-256.png", "sizes": "256x256", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-384.png", "sizes": "384x384", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    {
+      "name": "刷題練習",
+      "short_name": "刷題",
+      "description": "依領域、主題與難易度練習",
+      "url": "./index.html#drill",
+      "icons": [{ "src": "icons/shortcut-drill.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "模擬考試",
+      "short_name": "模擬考",
+      "description": "150 題 / 240 分鐘全真模擬，考後輸出 Word",
+      "url": "./index.html#exam",
+      "icons": [{ "src": "icons/shortcut-exam.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "考綱心智圖",
+      "short_name": "心智圖",
+      "description": "5 大領域 / 60 主題架構",
+      "url": "./index.html#map",
+      "icons": [{ "src": "icons/shortcut-map.png", "sizes": "96x96", "type": "image/png" }]
+    }
+  ]
+}

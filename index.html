@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="CISA 國際資訊系統稽核師考試與複習系統：心智圖、繁簡英對照、難中易模式、生成式 AI 模擬試題、全真模擬考與 Word 錯題報告。">
+<title>CISA 備考系統｜心智圖・中英對照・模擬考</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CISA 備考">
+<style>
+:root{
+ --bg:#0b1220;--bg2:#101a2e;--card:#15223a;--card2:#1b2b48;--line:#2a3c60;
+ --tx:#eef3fb;--mut:#9fb0ca;--acc:#5aa2ff;--acc2:#8b7cff;
+ --ok:#3ddc97;--bad:#ff6b6b;--warn:#ffc45a;--gold:#ffd166;
+ --d1:#5aa2ff;--d2:#8b7cff;--d3:#36c5b0;--d4:#ff9f45;--d5:#ff6b8a;
+ --r:14px;--sh:0 6px 24px rgba(0,0,0,.28);--mw:1180px;
+}
+html[data-theme=light]{
+ --bg:#f4f7fc;--bg2:#ffffff;--card:#ffffff;--card2:#f0f4fa;--line:#dde5f0;
+ --tx:#15202e;--mut:#5c6b80;--acc:#1f6fd6;--acc2:#6a5bdc;
+ --ok:#0f9d63;--bad:#d93b3b;--warn:#b57b00;--gold:#b8860b;--sh:0 4px 18px rgba(20,40,80,.1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+ font-size:16px;line-height:1.7;overflow-x:hidden}
+a{color:var(--acc);text-decoration:none}
+b,strong{font-weight:700}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+.wrap{max-width:var(--mw);margin:0 auto;padding:0 14px}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+ backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:10px;height:56px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.2px;white-space:nowrap}
+.brand i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;font-style:normal;font-size:15px;
+ background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:var(--sh)}
+.brand span{font-size:16px}
+.brand small{display:block;font-size:10px;color:var(--mut);font-weight:600;letter-spacing:.5px}
+.hdsp{flex:1}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--mut);padding:5px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.ibtn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);
+ display:grid;place-items:center;font-size:15px}
+.ibtn:hover{border-color:var(--acc)}
+
+/* ---------- layout ---------- */
+.shell{display:flex;gap:18px;max-width:var(--mw);margin:0 auto;padding:16px 14px 110px}
+nav.side{display:none;width:206px;flex:0 0 206px;position:sticky;top:72px;align-self:flex-start}
+nav.side a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;color:var(--mut);font-weight:700;font-size:14.5px}
+nav.side a.on{background:var(--card);color:var(--tx);box-shadow:var(--sh)}
+nav.side a:hover{color:var(--tx)}
+nav.side a em{font-style:normal;width:20px;text-align:center}
+nav.side .grp{font-size:11px;color:var(--mut);letter-spacing:1px;margin:14px 12px 4px;font-weight:800;opacity:.7}
+main{flex:1;min-width:0}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:color-mix(in srgb,var(--bg2) 94%,transparent);
+ backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mut);font-size:10.5px;font-weight:700;padding:4px 0;border-radius:10px}
+.tabbar a em{font-style:normal;font-size:18px;line-height:1}
+.tabbar a.on{color:var(--acc)}
+@media(min-width:900px){nav.side{display:block}.tabbar{display:none}.shell{padding-bottom:40px}body{font-size:16.5px}}
+@media(max-width:470px){
+ .hd{gap:6px}.brand small{display:none}.brand span{font-size:14.5px}
+ .brand i{width:27px;height:27px;font-size:13px}
+ .seg button{padding:5px 7px;font-size:12px}
+ .ibtn{width:32px;height:32px;font-size:14px}
+}
+
+/* ---------- blocks ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.card+.card{margin-top:12px}
+h1{font-size:23px;margin:4px 0 10px;line-height:1.35}
+h2{font-size:18.5px;margin:22px 0 10px}
+h3{font-size:15.5px;margin:16px 0 8px}
+p{margin:8px 0}
+.mut{color:var(--mut)}
+.sm{font-size:13px}
+.xs{font-size:11.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:700px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.g2{grid-template-columns:1fr}}
+.btn{border:1px solid var(--line);background:var(--card2);color:var(--tx);border-radius:11px;padding:10px 14px;font-weight:700;font-size:14.5px}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));border:0;color:#fff}
+.btn.ok{background:var(--ok);border:0;color:#04281a}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--card2);border:1px solid var(--line);
+ border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;color:var(--mut)}
+.chip.on{background:var(--acc);color:#fff;border-color:transparent}
+.chip.ai{background:color-mix(in srgb,var(--acc2) 22%,transparent);color:var(--acc2);border-color:var(--acc2)}
+.chip.easy{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.chip.medium{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.chip.hard{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.chip.core{background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold);border-color:var(--gold)}
+.bar{height:8px;background:var(--card2);border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:999px;transition:.3s}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px}
+.stat small{display:block;color:var(--mut);font-size:11.5px;font-weight:700;letter-spacing:.3px}
+.stat b{font-size:22px;display:block;margin-top:2px;line-height:1.2}
+.hero{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 18%,var(--card)),var(--card) 60%);
+ border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--sh)}
+.notice{border-left:4px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--card));
+ border-radius:10px;padding:12px 14px}
+.notice.red{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.notice.blue{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+ul.pt{margin:8px 0;padding-left:20px}
+ul.pt li{margin:7px 0}
+table.t{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{background:var(--card2);font-size:13px}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.kw span{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:12.5px}
+.kw span b{color:var(--acc);font-weight:700}
+
+/* ---------- question ---------- */
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.qtx{font-size:17px;font-weight:650;line-height:1.72}
+.qtx.en{font-size:15.5px;font-weight:600;color:var(--mut);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.opts{margin-top:12px;display:grid;gap:8px}
+.opt{display:flex;gap:10px;text-align:left;width:100%;background:var(--card2);border:2px solid var(--line);
+ border-radius:12px;padding:12px 13px;color:var(--tx);line-height:1.6;font-size:15px}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt kbd{flex:0 0 24px;height:24px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);
+ border-radius:7px;font-size:12.5px;font-weight:800;font-family:inherit}
+.opt .otx{flex:1}
+.opt .oen{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.opt.sel{border-color:var(--acc)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card2))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card2))}
+.opt.right kbd{background:var(--ok);color:#04281a;border:0}
+.opt.wrong kbd{background:var(--bad);color:#fff;border:0}
+.fb{margin-top:13px;border-radius:12px;padding:13px;background:var(--card2);border-left:4px solid var(--ok);font-size:14.5px;line-height:1.75}
+.fb.no{border-color:var(--bad)}
+.fb h4{margin:0 0 6px;font-size:14px;letter-spacing:.3px}
+.fb .red{color:var(--bad);font-weight:600}
+.qnav{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pal{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.pal button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card2);
+ color:var(--mut);font-size:11.5px;font-weight:700}
+.pal button.done{background:var(--acc);color:#fff;border-color:transparent}
+.pal button.mark{border-color:var(--gold);color:var(--gold)}
+.pal button.cur{outline:2px solid var(--tx)}
+
+/* ---------- mindmap ---------- */
+.mm{overflow-x:auto;padding:4px 0 10px}
+.mnode{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:6px 0}
+.mnode>summary{cursor:pointer;padding:12px 14px;font-weight:800;display:flex;align-items:center;gap:9px;list-style:none}
+.mnode>summary::-webkit-details-marker{display:none}
+.mnode>summary:before{content:"▸";transition:.2s;color:var(--mut);font-size:13px}
+.mnode[open]>summary:before{transform:rotate(90deg)}
+.mnode .mbody{padding:0 12px 12px 24px}
+.mdom{border-left:5px solid var(--acc)}
+.mdom.d1{border-color:var(--d1)}.mdom.d2{border-color:var(--d2)}.mdom.d3{border-color:var(--d3)}
+.mdom.d4{border-color:var(--d4)}.mdom.d5{border-color:var(--d5)}
+.mtopic{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:10px;background:var(--card2);
+ border:1px solid var(--line);margin:6px 0;cursor:pointer;width:100%;text-align:left;color:var(--tx)}
+.mtopic:hover{border-color:var(--acc)}
+.mtopic .mc{flex:0 0 46px;font-size:11px;font-weight:800;color:var(--mut);padding-top:2px}
+.mtopic .mt{flex:1;min-width:0}
+.mtopic .mt b{display:block;font-size:14.5px}
+.mtopic .mt small{display:block;color:var(--mut);font-size:11.5px}
+.mtopic .mq{flex:0 0 auto;font-size:11px;color:var(--mut);text-align:right}
+svg.radar{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+
+/* ---------- misc ---------- */
+.glist{max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.gitem{display:flex;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.gitem:last-child{border:0}
+.gitem b{flex:1;font-weight:650}
+.gitem span{flex:1;color:var(--mut)}
+input.f,select.f{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:10px;
+ padding:9px 11px;font-size:14.5px;font-family:inherit;width:100%}
+label.fl{display:block;font-size:12px;font-weight:800;color:var(--mut);margin:10px 0 4px;letter-spacing:.3px}
+.vlist a{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);
+ border-radius:11px;background:var(--card2);margin:7px 0}
+.vlist a:hover{border-color:var(--acc)}
+.vlist a em{font-style:normal;font-size:17px}
+.vlist a b{display:block;font-size:14px;color:var(--tx);font-weight:650;line-height:1.55}
+.vlist a small{color:var(--mut);font-size:11.5px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:200;background:var(--card);
+ border:1px solid var(--line);border-radius:12px;padding:11px 16px;box-shadow:var(--sh);font-size:14px;font-weight:700;
+ opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:1;bottom:96px}
+@media(min-width:900px){.toast{bottom:24px}.toast.on{bottom:34px}}
+.ctrlq{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ctrlq select{min-width:104px}
+@media(max-width:560px){.ctrlq{grid-template-columns:1fr;gap:6px}}
+.fade{animation:fi .22s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hide{display:none!important}
+footer{padding:26px 14px 40px;color:var(--mut);font-size:12px;text-align:center;line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hd">
+  <div class="brand" role="button" onclick="go('home')">
+    <i>CI</i><span>CISA 備考系統<small>AUDIT · REVIEW · PASS</small></span>
+  </div>
+  <div class="hdsp"></div>
+  <div class="seg" id="langseg" title="顯示語言">
+    <button data-lang="zt" onclick="setLang('zt')">繁</button>
+    <button data-lang="zs" onclick="setLang('zs')">簡</button>
+    <button data-lang="en" onclick="setLang('en')">EN</button>
+  </div>
+  <button class="ibtn" id="bibtn" onclick="toggleBi()" title="中英對照">⇅</button>
+  <button class="ibtn" onclick="toggleTheme()" title="深淺色">◑</button>
+ </div>
+</header>
+
+<div class="shell">
+ <nav class="side" id="sidenav"></nav>
+ <main id="view"></main>
+</div>
+
+<div class="tabbar" id="tabbar"></div>
+<div class="toast" id="toast"></div>
+<script src="data/zhs.js"></script>
+<script src="data/syllabus.js"></script>
+<script src="data/gloss.js"></script>
+<script src="data/start.js"></script>
+<script src="data/genai.js"></script>
+<script src="data/bank.js"></script>
+<script>
+/* ============================================================
+   CISA 備考系統 — 核心
+   資料：bank.js / genai.js / syllabus.js / gloss.js / start.js / zhs.js
+   ============================================================ */
+'use strict';
+const SYL=self.CISA_SYL, GLOSS=self.CISA_GLOSS, START=self.CISA_START;
+const ZHS=self.CISA_ZHS||{}, ZHP=self.CISA_ZHS_PHRASE||{};
+const BANK=(self.CISA_BANK||[]).concat(self.CISA_AI||[]);
+const AIQ=(self.CISA_AI||[]);
+const DOMC=['','var(--d1)','var(--d2)','var(--d3)','var(--d4)','var(--d5)'];
+const DIFFZH={easy:'易',medium:'中',hard:'難'};
+const LS='cisa.v1.';
+
+/* ---------- storage ---------- */
+function load(k,d){try{const v=localStorage.getItem(LS+k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}}
+let ST=load('state',{lang:'zt',bi:true,theme:'dark',examLang:'en'});
+let PG=load('progress',{});      // qid -> {n,ok,miss,box,last}
+let WR=load('wrong',{});         // qid -> ts
+let HX=load('history',[]);       // exam results
+let PLAN=load('plan',null);      // {date, perday}
+let VID=load('videos',[]);       // user-added videos
+
+function sState(){save('state',ST)}
+function sProg(){save('progress',PG)}
+function sWrong(){save('wrong',WR)}
+
+/* ---------- 繁→簡 ---------- */
+const PHK=Object.keys(ZHP).sort((a,b)=>b.length-a.length);
+const t2sCache=new Map();
+function t2s(s){
+  if(!s)return '';
+  if(t2sCache.has(s))return t2sCache.get(s);
+  let o=s;
+  for(const k of PHK){ if(o.indexOf(k)>=0) o=o.split(k).join(ZHP[k]); }
+  let r='';
+  for(const ch of o) r+=(ZHS[ch]||ch);
+  if(t2sCache.size<9000)t2sCache.set(s,r);
+  return r;
+}
+/* 題目／選項／解析 取文字 */
+function zh(q,f){ // f: 'q' | 'e'
+  const tw = f==='q'? q.qz : q.ez;
+  if(ST.lang!=='zs') return tw||'';
+  if(f==='q' && q.qs) return q.qs;
+  if(f==='e' && q.es) return q.es;
+  return t2s(tw||'');
+}
+function opts(q){
+  const keys=Object.keys(q.oz||{}).length?Object.keys(q.oz):Object.keys(q.oe||{});
+  return keys.sort();
+}
+function optZh(q,k){
+  const tw=(q.oz||{})[k]||'';
+  if(ST.lang!=='zs')return tw;
+  if(q.os&&q.os[k])return q.os[k];
+  return t2s(tw);
+}
+function optEn(q,k){return (q.oe||{})[k]||''}
+/* 主顯示 / 次顯示（對照） */
+function qMain(q){ return ST.lang==='en' ? (q.qe||zh(q,'q')) : zh(q,'q'); }
+function qSub(q){
+  if(!ST.bi) return '';
+  if(ST.lang==='en') return zh(q,'q');
+  return q.qe||'';
+}
+function oMain(q,k){ return ST.lang==='en' ? (optEn(q,k)||optZh(q,k)) : optZh(q,k); }
+function oSub(q,k){
+  if(!ST.bi) return '';
+  if(ST.lang==='en') return optZh(q,k);
+  return optEn(q,k);
+}
+function eMain(q){
+  const z=zh(q,'e'), e=q.ee||'';
+  if(ST.lang==='en') return e||z;
+  return z||e;
+}
+function eSub(q){
+  if(!ST.bi) return '';
+  if(ST.lang==='en') return zh(q,'e');
+  return q.ee||'';
+}
+function L(zt,zs,en){ return ST.lang==='en'?en:(ST.lang==='zs'?zs:zt); }
+function tw(s){ return ST.lang==='zs'? t2s(s) : s; } // UI 文案
+
+/* ---------- helpers ---------- */
+const $=(s,r)=>(r||document).querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function md(s){ // 極簡 **bold**
+  return esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1900)}
+function pct(a,b){return b?Math.round(a*100/b):0}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function topicName(code){const t=SYL.topics[code];return t?tw(t.zh):code}
+function topicOf(q){ return SYL.topics[q.t]?q.t:(q.t||'').slice(0,4); }
+function srcLabel(q){return q.s==='ai'?L('模擬試題·AI','模拟试题·AI','SIM·AI'):(q.s==='qae'?L('官方練習題','官方练习题','QAE'):L('模擬題庫','模拟题库','SIM'))}
+
+/* ---------- stats ---------- */
+function qStat(id){return PG[id]||{n:0,ok:0,miss:0,box:0}}
+function record(q,good){
+  const s=qStat(q.i); s.n++; s.last=Date.now();
+  if(good){s.ok++; s.box=Math.min(5,(s.box||0)+1); if(WR[q.i]&&s.box>=2){delete WR[q.i];sWrong()}}
+  else{s.miss++; s.box=0; WR[q.i]=Date.now(); sWrong()}
+  PG[q.i]=s; sProg();
+}
+function domStat(d){
+  let n=0,ok=0,seen=0,tot=0;
+  for(const q of BANK){ if(q.d!==d)continue; tot++; const s=PG[q.i]; if(s&&s.n){seen++;n+=s.n;ok+=s.ok} }
+  return {tot,seen,n,ok,rate:pct(ok,n)};
+}
+function allStat(){
+  let n=0,ok=0,seen=0;
+  for(const k in PG){const s=PG[k];if(s.n){seen++;n+=s.n;ok+=s.ok}}
+  return {seen,n,ok,rate:pct(ok,n),wrong:Object.keys(WR).length,tot:BANK.length};
+}
+
+/* ---------- theme / lang ---------- */
+function applyTheme(){document.documentElement.dataset.theme=ST.theme;
+  document.querySelector('meta[name=theme-color]').content = ST.theme==='light'?'#f4f7fc':'#0b1220';}
+function toggleTheme(){ST.theme=ST.theme==='dark'?'light':'dark';sState();applyTheme()}
+function setLang(l){ST.lang=l;sState();syncHead();render()}
+function toggleBi(){ST.bi=!ST.bi;sState();syncHead();render()}
+function syncHead(){
+  document.querySelectorAll('#langseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===ST.lang));
+  const b=$('#bibtn'); b.style.borderColor=ST.bi?'var(--acc)':'var(--line)';
+  b.style.color=ST.bi?'var(--acc)':'var(--tx)';
+  b.title=ST.bi?'中英對照：開':'中英對照：關';
+}
+
+/* ---------- router ---------- */
+const NAV=[
+ {k:'home',  i:'🏠',t:'首頁'},
+ {k:'start', i:'🧭',t:'新手上路'},
+ {k:'map',   i:'🗺️',t:'心智圖'},
+ {k:'learn', i:'📘',t:'教材重點'},
+ {k:'drill', i:'✍️',t:'刷題練習'},
+ {k:'ai',    i:'🤖',t:'生成式 AI'},
+ {k:'exam',  i:'⏱️',t:'模擬考試'},
+ {k:'wrong', i:'🔁',t:'錯題本'},
+ {k:'stats', i:'📊',t:'學習統計'},
+ {k:'gloss', i:'📖',t:'中英名詞表'},
+ {k:'ctrl',  i:'🧩',t:'控制類型練習'},
+ {k:'video', i:'🎬',t:'影片教材'},
+ {k:'remind',i:'⚠️',t:'考試提醒'},
+ {k:'set',   i:'⚙️',t:'設定'},
+];
+const TABS=['home','map','drill','exam','more'];
+let RT={v:'home',p:{}};
+function go(v,p){ RT={v:v,p:p||{}}; location.hash='#'+v+(p&&p.code?('/'+p.code):(p&&p.d?('/d'+p.d):'')); window.scrollTo(0,0); render(); }
+function renderNav(){
+  const s=$('#sidenav');
+  let h='<div class="grp">主要</div>';
+  NAV.slice(0,7).forEach(n=>h+=`<a class="${RT.v===n.k?'on':''}" onclick="go('${n.k}')"><em>${n.i}</em>${tw(n.t)}</a>`);
+  h+='<div class="grp">複習工具</div>';
+  NAV.slice(7).forEach(n=>h+=`<a class="${RT.v===n.k?'on':''}" onclick="go('${n.k}')"><em>${n.i}</em>${tw(n.t)}</a>`);
+  s.innerHTML=h;
+  const tb=$('#tabbar');
+  const tdef=[['home','🏠','首頁'],['map','🗺️','心智圖'],['drill','✍️','刷題'],['exam','⏱️','模擬考'],['more','⋯','更多']];
+  tb.innerHTML=tdef.map(([k,i,t])=>`<a class="${RT.v===k||(k==='more'&&!TABS.includes(RT.v))?'on':''}" onclick="go('${k}')"><em>${i}</em>${tw(t)}</a>`).join('');
+}
+function render(){
+  renderNav();
+  const v=$('#view');
+  const f={home:vHome,start:vStart,map:vMap,learn:vLearn,topic:vTopic,drill:vDrill,quiz:vQuiz,ai:vAI,
+           exam:vExam,examrun:vExamRun,result:vResult,wrong:vWrong,stats:vStats,gloss:vGloss,
+           ctrl:vCtrl,video:vVideo,remind:vRemind,set:vSet,more:vMore}[RT.v]||vHome;
+  v.innerHTML='';
+  v.appendChild(f(RT.p));
+  v.firstElementChild&&v.firstElementChild.classList.add('fade');
+}
+function el(h){const d=document.createElement('div');d.innerHTML=h;return d}
+window.addEventListener('hashchange',()=>{
+  const h=location.hash.replace('#','');
+  if(!h)return;
+  const [v,x]=h.split('/');
+  if(v!==RT.v||(x&&x!==RT.p.code)){RT={v:v,p:x?(x[0]==='d'?{d:+x.slice(1)}:{code:x}):{}};render()}
+});
+</script>
+<script>
+/* ============================================================
+   題目選取 / 練習 / 模擬考 引擎
+   ============================================================ */
+let QS=null; // 當前作答工作階段
+let TIMER=null;
+
+const FIL=load('filter',{d:0,topic:'',diff:'all',src:'all',order:'seq',only:'all',n:20});
+function sFil(){save('filter',FIL)}
+
+function poolOf(f){
+  return BANK.filter(q=>{
+    if(f.d && q.d!==f.d) return false;
+    if(f.topic && topicOf(q)!==f.topic) return false;
+    if(f.diff!=='all' && q.f!==f.diff) return false;
+    if(f.src!=='all' && q.s!==f.src) return false;
+    if(f.only==='new' && qStat(q.i).n) return false;
+    if(f.only==='wrong' && !WR[q.i]) return false;
+    if(f.only==='weak'){const s=qStat(q.i); if(!(s.n&&s.ok/s.n<0.7)) return false;}
+    return true;
+  });
+}
+function startSession(list,mode,limitMin){
+  if(!list.length){toast(tw('沒有符合條件的題目'));return}
+  QS={list:list,idx:0,ans:{},marks:{},mode:mode,show:false,
+      start:Date.now(),limit:limitMin?limitMin*60000:0,done:false};
+  if(TIMER)clearInterval(TIMER);
+  if(QS.limit){TIMER=setInterval(tick,1000)}
+  go(mode==='exam'?'examrun':'quiz');
+}
+function tick(){
+  if(!QS||QS.done)return;
+  const left=QS.limit-(Date.now()-QS.start);
+  const e=$('#clock'); if(e)e.textContent=fmtMs(left);
+  if(left<=0){clearInterval(TIMER);toast(tw('時間到，已自動交卷'));submitExam()}
+}
+function scaled(rate){ // 以 65% 正確率對應 450 分做分段線性推估
+  const r=Math.max(0,Math.min(100,rate));
+  const v = r<=65 ? 200 + r*(250/65) : 450 + (r-65)*(350/35);
+  return Math.round(Math.max(200,Math.min(800,v)));
+}
+function fmtMs(ms){ms=Math.max(0,ms|0);const s=ms/1000|0;return String(s/3600|0).padStart(2,'0')+':'+String((s/60|0)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+
+/* ---------- 題目卡 ---------- */
+function qCard(q,opt){
+  opt=opt||{};
+  const ks=opts(q), picked=QS?QS.ans[q.i]:null, show=opt.show;
+  const topic=topicOf(q), tn=SYL.topics[topic];
+  let h=`<div class="qbox">
+   <div class="qmeta">
+    <span class="chip" style="border-color:${DOMC[q.d]||'var(--line)'};color:${DOMC[q.d]||'var(--mut)'}">D${q.d}</span>
+    <span class="chip">${esc(tn?tw(tn.zh):topic)}</span>
+    <span class="chip ${q.f}">${tw(DIFFZH[q.f])}${q.s==='sim'?'<span class="xs">(推估)</span>':''}</span>
+    <span class="chip ${q.s==='ai'?'ai':''}">${srcLabel(q)}</span>
+    ${q.s==='ai'?`<span class="chip ai">${tw('今年有考')}</span>`:''}
+    <span class="hdsp"></span>
+    <span class="chip" style="cursor:pointer" onclick="mark('${q.i}')">${QS&&QS.marks[q.i]?'🔖':'🏷️'}</span>
+   </div>`;
+  if(q.s==='ai')h+=`<div class="notice blue sm" style="margin-bottom:10px">${tw('本題為自撰<b>模擬試題</b>（生成式 AI 新增考點，今年有考），非 ISACA 官方題目。')}</div>`;
+  h+=`<div class="qtx">${esc(qMain(q))}</div>`;
+  const sub=qSub(q); if(sub)h+=`<div class="qtx en">${esc(sub)}</div>`;
+  h+=`<div class="opts">`;
+  ks.forEach(k=>{
+    let cls='opt';
+    if(show){ if(k===q.a)cls+=' right'; else if(k===picked)cls+=' wrong'; }
+    else if(k===picked)cls+=' sel';
+    const s2=oSub(q,k);
+    h+=`<button class="${cls}" ${show?'disabled':''} onclick="pick('${q.i}','${k}')">
+      <kbd>${k}</kbd><span class="otx">${esc(oMain(q,k))}${s2?`<span class="oen">${esc(s2)}</span>`:''}</span></button>`;
+  });
+  h+='</div>';
+  if(show){
+    const good=picked===q.a;
+    const mine = picked
+      ? `　${tw('你的作答')}：<span class="${good?'':'red'}">${picked}</span>`
+      : `　<span class="red">${tw('未作答')}</span>`;
+    h+=`<div class="fb ${good?'':'no'}">
+      <h4>${good?'✅ '+tw('答對'):'❌ '+tw('答錯')}　${tw('正解')}：${q.a}${mine}</h4>
+      <div class="${good?'':'red'}">${md(eMain(q))}</div>
+      ${eSub(q)?`<div class="mut sm" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)">${md(eSub(q))}</div>`:''}
+      ${tn&&tn.tip?`<div class="sm" style="margin-top:9px;color:var(--gold)">💡 ${tw(tn.tip)}</div>`:''}
+      <div class="row" style="margin-top:10px">
+        <button class="btn sm" onclick="go('topic',{code:'${topic}'})">${tw('看此主題教材')}</button>
+        ${WR[q.i]?`<span class="chip">${tw('已加入錯題本')}</span>`:''}
+      </div></div>`;
+  }
+  h+='</div>';
+  return h;
+}
+function pick(id,k){
+  if(!QS)return;
+  const q=QS.list.find(x=>x.i===id); if(!q)return;
+  if(QS.mode==='exam'){ QS.ans[id]=k; render(); return; }
+  if(QS.show)return;
+  QS.ans[id]=k; QS.show=true; record(q,k===q.a); render();
+}
+function mark(id){if(!QS)return;QS.marks[id]=!QS.marks[id];render()}
+function nextQ(){
+  if(!QS)return;
+  if(QS.idx<QS.list.length-1){QS.idx++;QS.show=false;render()}
+  else{ if(QS.mode==='exam')submitExam(); else finishDrill(); }
+}
+function prevQ(){if(QS&&QS.idx>0){QS.idx--;QS.show=(QS.mode!=='exam');render()}}
+function jumpQ(i){if(QS){QS.idx=i;QS.show=(QS.mode!=='exam')?!!QS.ans[QS.list[i].i]:false;render()}}
+
+/* ---------- 練習模式 ---------- */
+function vQuiz(){
+  if(!QS)return el(`<div class="card">${tw('尚未開始練習。')} <button class="btn pri" onclick="go('drill')">${tw('去選題')}</button></div>`);
+  const q=QS.list[QS.idx];
+  const done=Object.keys(QS.ans).length;
+  const right=QS.list.filter(x=>QS.ans[x.i]&&QS.ans[x.i]===x.a).length;
+  let h=`<div class="row" style="justify-content:space-between;margin-bottom:10px">
+    <div><b>${tw('刷題練習')}</b> <span class="mut sm">${QS.idx+1} / ${QS.list.length}</span></div>
+    <div class="row">
+      <span class="chip">${tw('已答')} ${done}</span>
+      <span class="chip easy">${tw('正確')} ${right}</span>
+      <span class="chip">${pct(right,done)}%</span>
+    </div></div>
+   <div class="bar" style="margin-bottom:12px"><i style="width:${pct(QS.idx+1,QS.list.length)}%"></i></div>`;
+  h+=qCard(q,{show:QS.show});
+  h+=`<div class="qnav">
+    <button class="btn" onclick="prevQ()" ${QS.idx?'':'disabled'}>← ${tw('上一題')}</button>
+    ${QS.show?`<button class="btn pri" onclick="nextQ()">${QS.idx<QS.list.length-1?tw('下一題')+' →':tw('完成並看結果')}</button>`
+      :`<button class="btn" onclick="QS.show=true;record(QS.list[QS.idx],false);render()">${tw('看答案')}</button>`}
+    <span class="hdsp"></span>
+    <button class="btn" onclick="finishDrill()">${tw('結束並檢討')}</button>
+   </div>
+   <div class="card" style="margin-top:12px"><div class="xs mut">${tw('題號導覽（綠＝已答）')}</div><div class="pal">`;
+  QS.list.forEach((x,i)=>{
+    const a=QS.ans[x.i];
+    h+=`<button class="${a?(a===x.a?'done':'done'):''} ${QS.marks[x.i]?'mark':''} ${i===QS.idx?'cur':''}" onclick="jumpQ(${i})">${i+1}</button>`;
+  });
+  h+='</div></div>';
+  return el(h);
+}
+function finishDrill(){
+  if(!QS)return;
+  const list=QS.list.filter(q=>QS.ans[q.i]);
+  const right=list.filter(q=>QS.ans[q.i]===q.a).length;
+  QS.done=true;
+  go('result',{drill:true,n:list.length,right:right});
+}
+
+/* ---------- 模擬考 ---------- */
+function buildExam(kind){
+  const plan = kind==='full' ? {1:27,2:27,3:18,4:39,5:39} : (kind==='core'?{4:20,5:20}:{1:5,2:5,3:4,4:8,5:8});
+  let out=[];
+  for(const d in plan){
+    let pool=BANK.filter(q=>q.d===+d && q.s!=='ai');
+    const ai=AIQ.filter(q=>q.d===+d);
+    shuffle(pool); shuffle(ai);
+    const need=plan[d];
+    const nAi=Math.min(ai.length, Math.max(1,Math.round(need*0.08)));
+    out=out.concat(ai.slice(0,nAi), pool.slice(0,need-nAi));
+  }
+  return shuffle(out);
+}
+function vExam(){
+  const h=`<h1>⏱️ ${tw('模擬考試')}</h1>
+  <div class="notice blue sm">${tw('官方配置：<b>150 題 / 240 分鐘</b>，200–800 量尺分、450 分通過。答錯不倒扣，務必每題作答。考場語言僅有<b>簡體中文與英文</b>。')}</div>
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card"><b>${tw('全真模擬考')}</b><p class="mut sm">${tw('150 題・240 分鐘<br>依官方配分 D1 27／D2 27／D3 18／D4 39／D5 39，並混入少量生成式 AI 模擬題。')}</p>
+      <button class="btn pri" onclick="startSession(buildExam('full'),'exam',240)">${tw('開始 150 題')}</button></div>
+    <div class="card"><b>${tw('核心加強考（D4＋D5）')}</b><p class="mut sm">${tw('40 題・64 分鐘<br>只考占比最高的領域 4、5（合計 52%）。')}</p>
+      <button class="btn" onclick="startSession(buildExam('core'),'exam',64)">${tw('開始 40 題')}</button></div>
+    <div class="card"><b>${tw('快速模考')}</b><p class="mut sm">${tw('30 題・48 分鐘<br>通勤或睡前快速檢測五大領域。')}</p>
+      <button class="btn" onclick="startSession(buildExam('quick'),'exam',48)">${tw('開始 30 題')}</button></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+   <b>${tw('作答語言建議')}</b>
+   <p class="sm mut">${tw('建議把右上角切成 <b>EN</b> 或開啟中英對照作答，熟悉 BEST／MOST／FIRST／GREATEST 的原文語感；考場沒有繁體中文。')}</p>
+   <div class="row"><button class="btn sm" onclick="setLang('en')">${tw('切換英文')}</button>
+   <button class="btn sm" onclick="setLang('zs')">${tw('切換簡體')}</button>
+   <button class="btn sm" onclick="ST.bi=true;sState();syncHead();render()">${tw('開啟對照')}</button></div>
+  </div>
+  ${HX.length?`<h2>${tw('歷次成績')}</h2><div class="card"><table class="t"><tr><th>${tw('時間')}</th><th>${tw('類型')}</th><th>${tw('題數')}</th><th>${tw('正確率')}</th><th>${tw('量尺估分')}</th><th></th></tr>
+  ${HX.slice(0,12).map((h2,i)=>`<tr><td>${new Date(h2.ts).toLocaleString()}</td><td>${h2.n>=100?tw('全真'):(h2.n>=40?tw('核心'):tw('快速'))}</td><td>${h2.right}/${h2.n}</td><td><b style="color:${h2.rate>=70?'var(--ok)':'var(--bad)'}">${h2.rate}%</b></td><td>${h2.score}</td><td><button class="btn sm" onclick="exportHx(${i})">${tw('匯出 Word')}</button></td></tr>`).join('')}
+  </table></div>`:''}`;
+  return el(h);
+}
+function vExamRun(){
+  if(!QS)return el(`<div class="card">${tw('尚未開始考試')} <button class="btn pri" onclick="go('exam')">${tw('回模擬考')}</button></div>`);
+  const q=QS.list[QS.idx], done=Object.keys(QS.ans).length;
+  let h=`<div class="card" style="position:sticky;top:62px;z-index:20;padding:10px 13px;margin-bottom:10px">
+   <div class="row" style="justify-content:space-between">
+    <div class="row"><b id="clock" style="font-variant-numeric:tabular-nums;font-size:19px">${fmtMs(QS.limit-(Date.now()-QS.start))}</b>
+     <span class="chip">${QS.idx+1} / ${QS.list.length}</span>
+     <span class="chip">${tw('已答')} ${done}</span></div>
+    <button class="btn pri sm" onclick="confirmSubmit()">${tw('交卷')}</button>
+   </div>
+   <div class="bar" style="margin-top:8px"><i style="width:${pct(done,QS.list.length)}%"></i></div>
+  </div>
+  <div id="runbody">${qCard(q,{show:false})}
+   <div class="qnav">
+    <button class="btn" onclick="prevQ()" ${QS.idx?'':'disabled'}>← ${tw('上一題')}</button>
+    <button class="btn pri" onclick="nextQ()">${QS.idx<QS.list.length-1?tw('下一題')+' →':tw('最後一題・交卷')}</button>
+    <button class="btn" onclick="mark('${q.i}')">${QS.marks[q.i]?'🔖 '+tw('已標記'):'🏷️ '+tw('標記待回')}</button>
+   </div>
+   <div class="card" style="margin-top:12px"><div class="xs mut">${tw('答題卡：藍＝已答、金框＝標記')}</div><div class="pal">
+   ${QS.list.map((x,i)=>`<button class="${QS.ans[x.i]?'done':''} ${QS.marks[x.i]?'mark':''} ${i===QS.idx?'cur':''}" onclick="jumpQ(${i})">${i+1}</button>`).join('')}
+   </div></div></div>`;
+  return el(h);
+}
+function confirmSubmit(){
+  const un=QS.list.length-Object.keys(QS.ans).length;
+  if(un>0 && !confirm(tw('還有 ')+un+tw(' 題未作答（答錯不倒扣，建議全部作答）。確定交卷？')))return;
+  submitExam();
+}
+function submitExam(){
+  if(!QS)return;
+  if(TIMER)clearInterval(TIMER);
+  QS.done=true;
+  let right=0;
+  QS.list.forEach(q=>{const a=QS.ans[q.i]; if(a){record(q,a===q.a); if(a===q.a)right++;} else {record(q,false);}});
+  const n=QS.list.length, rate=pct(right,n);
+  const score=scaled(rate);
+  const perDom={};
+  [1,2,3,4,5].forEach(d=>{const ls=QS.list.filter(q=>q.d===d);
+    perDom[d]={n:ls.length,ok:ls.filter(q=>QS.ans[q.i]===q.a).length}});
+  const rec={ts:Date.now(),n:n,right:right,rate:rate,score:score,perDom:perDom,
+    used:Date.now()-QS.start,limit:QS.limit,
+    items:QS.list.map(q=>({i:q.i,a:QS.ans[q.i]||'',c:q.a}))};
+  HX.unshift(rec); HX=HX.slice(0,30); save('history',HX);
+  go('result',{exam:true});
+}
+function vResult(p){
+  if(p.drill){
+    const n=p.n,right=p.right;
+    const wrongs=QS?QS.list.filter(q=>QS.ans[q.i]&&QS.ans[q.i]!==q.a):[];
+    let h=`<h1>📋 ${tw('練習檢討')}</h1>
+    <div class="grid g3"><div class="stat"><small>${tw('作答題數')}</small><b>${n}</b></div>
+    <div class="stat"><small>${tw('正確')}</small><b style="color:var(--ok)">${right}</b></div>
+    <div class="stat"><small>${tw('正確率')}</small><b style="color:${pct(right,n)>=70?'var(--ok)':'var(--bad)'}">${pct(right,n)}%</b></div></div>`;
+    if(wrongs.length){h+=`<h2>${tw('錯題檢討')}（${wrongs.length}）</h2>`+wrongs.map(q=>qCard(q,{show:true})).join('');}
+    else h+=`<div class="card" style="margin-top:12px">🎉 ${tw('本輪全對，繼續保持！')}</div>`;
+    h+=`<div class="qnav"><button class="btn pri" onclick="go('drill')">${tw('再來一輪')}</button>
+      <button class="btn" onclick="go('wrong')">${tw('看錯題本')}</button></div>`;
+    return el(h);
+  }
+  const r=HX[0]; if(!r)return el(`<div class="card">${tw('沒有成績紀錄')}</div>`);
+  const pass=r.score>=450;
+  let h=`<h1>${pass?'🎉':'📉'} ${tw('模擬考成績')}</h1>
+  <div class="hero"><div class="row" style="justify-content:space-between;align-items:flex-end">
+   <div><div class="mut sm">${tw('量尺估分（200–800，450 通過）')}</div>
+    <div style="font-size:44px;font-weight:800;line-height:1.1;color:${pass?'var(--ok)':'var(--bad)'}">${r.score}</div>
+    <div class="sm">${tw('正確')} ${r.right}/${r.n}（${r.rate}%）・${tw('用時')} ${fmtMs(r.used)}</div></div>
+   <div><button class="btn pri" onclick="exportHx(0)">📄 ${tw('輸出 Word 檢討報告')}</button></div>
+  </div></div>
+  <div class="notice sm" style="margin-top:12px">${tw('量尺估分為依正確率推估，僅供參考；實際 CISA 採題目難度加權的量尺計分。')}</div>
+  <h2>${tw('各領域表現')}</h2><div class="card"><table class="t"><tr><th>${tw('領域')}</th><th>${tw('題數')}</th><th>${tw('正確')}</th><th>${tw('正確率')}</th><th>${tw('建議')}</th></tr>`;
+  [1,2,3,4,5].forEach(d=>{const x=r.perDom[d]||{n:0,ok:0};const ra=pct(x.ok,x.n);
+   h+=`<tr><td><b style="color:${DOMC[d]}">D${d}</b> ${tw(SYL.dom[d].zh)}${SYL.dom[d].core?' ⭐':''}</td><td>${x.n}</td><td>${x.ok}</td>
+   <td><b style="color:${ra>=70?'var(--ok)':'var(--bad)'}">${ra}%</b></td>
+   <td class="sm">${ra>=70?tw('維持'):`<span style="color:var(--bad)">${tw('需補強')}</span> <button class="btn sm" onclick="FIL.d=${d};FIL.only='all';sFil();go('drill')">${tw('去練習')}</button>`}</td></tr>`});
+  h+=`</table></div>`;
+  const wrongs=QS?QS.list.filter(q=>QS.ans[q.i]!==q.a):[];
+  if(wrongs.length){
+    h+=`<h2>${tw('錯題逐題檢討')}（${wrongs.length}）</h2>
+    <div class="notice red sm">${tw('以下錯題的解析以<b>紅色文字</b>標示；輸出的 Word 檔同樣以紅字呈現，方便列印複習。')}</div>`;
+    h+=wrongs.map(q=>qCard(q,{show:true})).join('');
+  }
+  h+=`<div class="qnav"><button class="btn pri" onclick="go('exam')">${tw('再考一次')}</button>
+   <button class="btn" onclick="go('wrong')">${tw('錯題本')}</button>
+   <button class="btn" onclick="go('stats')">${tw('學習統計')}</button></div>`;
+  return el(h);
+}
+</script>
+<script>
+/* ============================================================
+   各頁面
+   ============================================================ */
+function secBlock(s){
+  let h=`<div class="card"><h3 style="margin-top:0">${esc(ST.lang==='zs'?s.hs:s.h)}</h3><ul class="pt">`;
+  (ST.lang==='zs'?s.bs:s.b).forEach(x=>h+=`<li>${md(x)}</li>`);
+  return h+'</ul></div>';
+}
+/* ---------- 首頁 ---------- */
+function vHome(){
+  const a=allStat();
+  const days=PLAN&&PLAN.date?Math.ceil((new Date(PLAN.date)-Date.now())/864e5):null;
+  let h=`<div class="hero">
+   <div class="row" style="justify-content:space-between;align-items:flex-start">
+    <div style="min-width:240px;flex:1">
+     <div class="chip core">⭐ ${tw('領域 4＋5 占 52%，本系統已加深')}</div>
+     <h1 style="margin:10px 0 6px">${tw('CISA 考試與複習系統')}</h1>
+     <p class="mut sm" style="margin:0">${tw('心智圖 · 繁／簡／英三語對照 · 難中易模式 · 生成式 AI 新考點 · 全真模擬考與 Word 錯題報告')}</p>
+     <div class="row" style="margin-top:14px">
+      <button class="btn pri" onclick="go('start')">🧭 ${tw('新手從這裡開始')}</button>
+      <button class="btn" onclick="go('drill')">✍️ ${tw('立即刷題')}</button>
+      <button class="btn" onclick="go('exam')">⏱️ ${tw('模擬考')}</button>
+     </div>
+    </div>
+    ${days!==null?`<div class="card" style="text-align:center;min-width:140px"><small class="mut xs">${tw('距離考試')}</small>
+      <div style="font-size:34px;font-weight:800;line-height:1.1;color:${days<30?'var(--bad)':'var(--acc)'}">${days}</div>
+      <div class="xs mut">${tw('天')}・${tw('每日')} ${PLAN.perday} ${tw('題')}</div></div>`:''}
+   </div></div>
+
+  <div class="grid g4" style="margin-top:12px">
+   <div class="stat"><small>${tw('題庫總數')}</small><b>${BANK.length}</b></div>
+   <div class="stat"><small>${tw('已練題數')}</small><b>${a.seen}</b></div>
+   <div class="stat"><small>${tw('累計正確率')}</small><b style="color:${a.rate>=70?'var(--ok)':'var(--warn)'}">${a.rate}%</b></div>
+   <div class="stat"><small>${tw('錯題待清')}</small><b style="color:${a.wrong?'var(--bad)':'var(--ok)'}">${a.wrong}</b></div>
+  </div>
+
+  <div class="notice red sm" style="margin-top:12px">
+   <b>${tw('重要提醒')}：</b>${tw('CISA 考試<b>已無繁體中文</b>，目前僅提供<b>簡體中文與英文</b>；建議以英文作答。居家線上考試需護照、房間淨空、安裝監控軟體，且<b>禁止桌面安裝任何 AI 工具與通訊軟體</b>，報名前務必先完成筆電環境測試。')}
+   <div style="margin-top:8px"><button class="btn sm" onclick="go('remind')">${tw('看完整考試提醒')}</button></div>
+  </div>
+
+  <h2>${tw('五大領域進度')}</h2>
+  <div class="grid g2">`;
+  [1,2,3,4,5].forEach(d=>{
+    const s=domStat(d), D=SYL.dom[d];
+    h+=`<button class="card" style="text-align:left;cursor:pointer" onclick="go('map',{d:${d}})">
+     <div class="row" style="justify-content:space-between">
+      <b style="color:${DOMC[d]}">D${d} ${tw(D.zh)}</b>
+      <span class="chip">${D.w}%・${D.n} ${tw('題')}${D.core?' ⭐':''}</span></div>
+     <div class="xs mut">${esc(D.en)}</div>
+     <div class="bar" style="margin-top:8px"><i style="width:${pct(s.seen,s.tot)}%;background:${DOMC[d]}"></i></div>
+     <div class="xs mut" style="margin-top:5px">${tw('已練')} ${s.seen}/${s.tot}・${tw('正確率')} <b style="color:${s.rate>=70?'var(--ok)':'var(--warn)'}">${s.n?s.rate+'%':'—'}</b></div>
+    </button>`;
+  });
+  h+=`</div>
+  <h2>${tw('快速入口')}</h2>
+  <div class="grid g3">
+   <button class="card" style="text-align:left" onclick="go('map')"><b>🗺️ ${tw('考綱心智圖')}</b><div class="xs mut">${tw('5 領域 / 60 主題 / 43 項任務')}</div></button>
+   <button class="card" style="text-align:left" onclick="go('ai')"><b>🤖 ${tw('生成式 AI 專區')}</b><div class="xs mut">${AIQ.length} ${tw('題模擬試題（今年有考）')}</div></button>
+   <button class="card" style="text-align:left" onclick="go('gloss')"><b>📖 ${tw('中英名詞表')}</b><div class="xs mut">${GLOSS.length} ${tw('條 ISACA 官方對照')}</div></button>
+   <button class="card" style="text-align:left" onclick="go('ctrl')"><b>🧩 ${tw('控制類型練習')}</b><div class="xs mut">${tw('管理／技術／物理 × 六大功能')}</div></button>
+   <button class="card" style="text-align:left" onclick="go('video')"><b>🎬 ${tw('影片教材連結')}</b><div class="xs mut">${tw('艾威培訓 28 版專項精講')}</div></button>
+   <button class="card" style="text-align:left" onclick="go('wrong')"><b>🔁 ${tw('錯題本')}</b><div class="xs mut">${a.wrong} ${tw('題待清除')}</div></button>
+  </div>`;
+  return el(h);
+}
+/* ---------- 新手上路 ---------- */
+function vStart(){
+  let h=`<h1>🧭 ${tw('新手上路')}</h1>
+  <p class="mut">${tw('零基礎也看得懂：先花 10 分鐘讀完這一頁，建立正確的期待與答題思維，再開始刷題，效率差很多。')}</p>`;
+  ['what','who','howexam','mindset','use','plan','faq'].forEach(k=>{ if(START[k])h+=secBlock(START[k]); });
+  h+=`<div class="card"><h3 style="margin-top:0">📅 ${tw('產生我的讀書計畫')}</h3>
+   <label class="fl">${tw('預計考試日期')}</label><input class="f" type="date" id="pdate" value="${PLAN?PLAN.date:''}">
+   <label class="fl">${tw('每天可投入題數')}</label>
+   <select class="f" id="pper"><option value="20">20 ${tw('題（輕量）')}</option><option value="30" selected>30 ${tw('題（建議）')}</option><option value="50">50 ${tw('題（衝刺）')}</option></select>
+   <div class="row" style="margin-top:12px"><button class="btn pri" onclick="makePlan()">${tw('產生計畫')}</button>
+   ${PLAN?`<button class="btn" onclick="PLAN=null;save('plan',null);render()">${tw('清除')}</button>`:''}</div>
+   ${PLAN?planView():''}
+  </div>
+  <div class="qnav"><button class="btn pri" onclick="go('map')">${tw('下一步：看考綱心智圖')} →</button></div>`;
+  return el(h);
+}
+function makePlan(){
+  const d=$('#pdate').value, p=+$('#pper').value;
+  if(!d){toast(tw('請選擇考試日期'));return}
+  PLAN={date:d,perday:p}; save('plan',PLAN); render(); toast(tw('計畫已產生'));
+}
+function planView(){
+  const days=Math.max(1,Math.ceil((new Date(PLAN.date)-Date.now())/864e5));
+  const total=days*PLAN.perday;
+  const p1=Math.round(days*0.3),p2=Math.round(days*0.5),p3=days-p1-p2;
+  return `<div style="margin-top:12px"><table class="t">
+   <tr><th>${tw('階段')}</th><th>${tw('天數')}</th><th>${tw('重點')}</th></tr>
+   <tr><td>${tw('① 建立地圖')}</td><td>${p1} ${tw('天')}</td><td>${tw('先讀 D4、D5 教材＋心智圖，再補 D1、D2，最後 D3；每天 ')}${PLAN.perday}${tw(' 題同主題練習')}</td></tr>
+   <tr><td>${tw('② 全面刷題')}</td><td>${p2} ${tw('天')}</td><td>${tw('依主題刷題，錯題必入錯題本；每週一次核心加強考（D4＋D5）')}</td></tr>
+   <tr><td>${tw('③ 模擬衝刺')}</td><td>${p3} ${tw('天')}</td><td>${tw('150 題全真模考 2–3 次，輸出 Word 檢討；只複習錯題本與考點提示，切換簡體／英文')}</td></tr>
+   </table>
+   <div class="sm mut">${tw('預估可完成約')} <b>${total}</b> ${tw('題次（題庫共')} ${BANK.length} ${tw('題，建議至少完整走過 D4、D5 全部題目）')}</div></div>`;
+}
+/* ---------- 心智圖 ---------- */
+function vMap(p){
+  const only=p&&p.d?+p.d:0;
+  let h=`<h1>🗺️ ${tw('CISA 考綱心智圖')}</h1>
+  <p class="mut sm">${tw('點開領域 → 看 A／B 兩大節 → 點主題進入教材重點與該主題題目。⭐ 為核心章節（領域 4、5 合計 52%）。')}</p>
+  <div class="row" style="margin-bottom:10px">
+   <span class="chip ${!only?'on':''}" onclick="go('map')">${tw('全部')}</span>
+   ${[1,2,3,4,5].map(d=>`<span class="chip ${only===d?'on':''}" onclick="go('map',{d:${d}})">D${d}${SYL.dom[d].core?'⭐':''}</span>`).join('')}
+  </div><div class="mm">`;
+  [1,2,3,4,5].forEach(d=>{
+    if(only&&d!==only)return;
+    const D=SYL.dom[d], s=domStat(d);
+    h+=`<details class="mnode mdom d${d}" ${only||d>=4?'open':''}>
+     <summary><span style="color:${DOMC[d]}">D${d}</span> ${tw(D.zh)} ${D.core?'<span class="chip core">⭐ '+tw('核心')+'</span>':''}
+      <span class="hdsp"></span><span class="chip">${D.w}%・${D.n}${tw('題')}</span></summary>
+     <div class="mbody">
+      <div class="xs mut">${esc(D.en)}　|　${D.tasks} Tasks　|　${D.kp} Knowledge Points</div>
+      <p class="sm">${tw(D.desc)}</p>
+      <div class="bar"><i style="width:${pct(s.seen,s.tot)}%;background:${DOMC[d]}"></i></div>
+      <div class="xs mut" style="margin:5px 0 10px">${tw('本領域題庫')} ${s.tot} ${tw('題・已練')} ${s.seen}・${tw('正確率')} ${s.n?s.rate+'%':'—'}</div>`;
+    ['A','B'].forEach(sec=>{
+      const codes=Object.keys(SYL.topics).filter(c=>c.startsWith('D'+d+sec))
+        .sort((a,b)=>(+a.slice(3))-(+b.slice(3)));
+      if(!codes.length)return;
+      h+=`<details class="mnode" open><summary>${sec} — ${tw(D.sec[sec])} <span class="hdsp"></span><span class="chip">${codes.length} ${tw('主題')}</span></summary><div class="mbody">`;
+      codes.forEach(c=>{
+        const t=SYL.topics[c], n=BANK.filter(q=>topicOf(q)===c).length;
+        const seen=BANK.filter(q=>topicOf(q)===c&&qStat(q.i).n).length;
+        h+=`<button class="mtopic" onclick="go('topic',{code:'${c}'})">
+          <span class="mc">${c}</span>
+          <span class="mt"><b>${tw(t.zh)}</b><small>${esc(t.en)}</small>
+           <small>P.${t.p}・${t.kp} KP・${tw('建議')} ${t.m}</small></span>
+          <span class="mq">${tw('官方')} ${t.q}${tw('題')}<br>${tw('題庫')} ${n}<br>${seen?`<b style="color:var(--ok)">${tw('已練')} ${seen}</b>`:`<span class="mut">${tw('未練')}</span>`}</span>
+        </button>`;
+      });
+      h+='</div></details>';
+    });
+    h+='</div></details>';
+  });
+  h+=`</div>
+  <details class="mnode" style="margin-top:12px"><summary>📋 ${tw('次要分類：43 項任務聲明（Task Statements）')}</summary>
+   <div class="mbody"><ol class="pt sm">${SYL.tasks.map(t=>`<li>${tw(t)}</li>`).join('')}</ol></div></details>`;
+  return el(h);
+}
+/* ---------- 教材列表 ---------- */
+function vLearn(){
+  let h=`<h1>📘 ${tw('教材重點')}</h1>
+  <p class="mut sm">${tw('每個主題含要點、考點提示與中英關鍵字；領域 4、5 為加深版。')}</p>`;
+  [4,5,1,2,3].forEach(d=>{
+    const D=SYL.dom[d];
+    h+=`<h2 style="color:${DOMC[d]}">D${d} ${tw(D.zh)} ${D.core?'⭐':''}</h2><div class="grid g2">`;
+    Object.keys(SYL.topics).filter(c=>c.startsWith('D'+d)).sort().forEach(c=>{
+      const t=SYL.topics[c];
+      h+=`<button class="card" style="text-align:left" onclick="go('topic',{code:'${c}'})">
+       <b>${c} ${tw(t.zh)}</b><div class="xs mut">${esc(t.en)}</div>
+       <div class="xs mut" style="margin-top:4px">${t.pt.length} ${tw('要點')}・${t.kw.length} ${tw('關鍵字')}${SYL.vnote&&SYL.vnote[c]?'・🎬 '+tw('含影片筆記'):''}</div></button>`;
+    });
+    h+='</div>';
+  });
+  return el(h);
+}
+/* ---------- 單一主題教材 ---------- */
+function vTopic(p){
+  const c=p.code, t=SYL.topics[c];
+  if(!t)return el(`<div class="card">${tw('找不到主題')}</div>`);
+  const d=+c[1], D=SYL.dom[d];
+  const pool=BANK.filter(q=>topicOf(q)===c);
+  const vids=(SYL.videos||[]).concat(VID).filter(v=>v.topic===c);
+  let h=`<div class="row sm mut"><span onclick="go('map',{d:${d}})" style="cursor:pointer">← D${d} ${tw(D.zh)}</span></div>
+  <h1>${tw(t.zh)}</h1>
+  <div class="row" style="margin-bottom:10px">
+   <span class="chip" style="border-color:${DOMC[d]};color:${DOMC[d]}">${c}</span>
+   <span class="chip">P.${t.p}</span><span class="chip">${t.kp} Knowledge Points</span>
+   <span class="chip">${tw('官方題數')} ${t.q}</span><span class="chip">${tw('建議時間')} ${t.m}</span>
+   ${t.core?'<span class="chip core">⭐ '+tw('核心')+'</span>':''}
+  </div>
+  <div class="card"><div class="xs mut">English</div><b>${esc(t.en)}</b></div>
+  <div class="card"><h3 style="margin-top:0">📌 ${tw('必懂要點')}</h3><ul class="pt">${t.pt.map(x=>`<li>${md(tw(x))}</li>`).join('')}</ul></div>
+  <div class="card" style="border-left:4px solid var(--gold)"><h3 style="margin-top:0">💡 ${tw('考點提示')}</h3><p>${md(tw(t.tip))}</p></div>
+  <div class="card"><h3 style="margin-top:0">🔤 ${tw('中英關鍵字')}</h3><div class="kw">${t.kw.map(k=>`<span>${tw(k[0])} <b>${esc(k[1])}</b></span>`).join('')}</div></div>`;
+  if(SYL.vnote&&SYL.vnote[c]){
+    const v=SYL.vnote[c];
+    h+=`<div class="card" style="border-left:4px solid var(--acc2)"><h3 style="margin-top:0">🎬 ${tw(v.title)}</h3>`;
+    v.sec.forEach(s=>{
+      h+=`<h4 style="margin:12px 0 6px">${tw(s.h)}</h4><ul class="pt">${s.b.map(x=>`<li>${md(tw(x))}</li>`).join('')}</ul>`;
+      if(s.tbl){h+=`<table class="t"><tr>${s.tbl.head.map(x=>`<th>${tw(x)}</th>`).join('')}</tr>
+        ${s.tbl.rows.map(r=>`<tr>${r.map(x=>`<td>${tw(x)}</td>`).join('')}</tr>`).join('')}</table>`}
+    });
+    h+='</div>';
+  }
+  if(vids.length){
+    h+=`<div class="card"><h3 style="margin-top:0">🎬 ${tw('影片教材（連結）')}</h3><div class="vlist">`;
+    vids.forEach(v=>h+=`<a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><em>▶</em><span><b>${esc(v.t)}</b><small>${esc(v.src||'YouTube')}</small></span></a>`);
+    h+='</div></div>';
+  }
+  const dc={easy:0,medium:0,hard:0}; pool.forEach(q=>dc[q.f]++);
+  h+=`<div class="card"><h3 style="margin-top:0">✍️ ${tw('練習本主題')}</h3>
+   <div class="row"><span class="chip easy">${tw('易')} ${dc.easy}</span><span class="chip medium">${tw('中')} ${dc.medium}</span><span class="chip hard">${tw('難')} ${dc.hard}</span><span class="chip">${tw('合計')} ${pool.length}</span></div>
+   <div class="row" style="margin-top:10px">
+    <button class="btn pri" onclick="FIL.topic='${c}';FIL.d=${d};FIL.diff='all';FIL.only='all';sFil();startSession(pickN(poolOf(FIL),20),'drill')">${tw('開始練 20 題')}</button>
+    <button class="btn" onclick="FIL.topic='${c}';FIL.d=${d};FIL.diff='easy';FIL.only='all';sFil();startSession(pickN(poolOf(FIL),15),'drill')">${tw('易')}</button>
+    <button class="btn" onclick="FIL.topic='${c}';FIL.d=${d};FIL.diff='medium';FIL.only='all';sFil();startSession(pickN(poolOf(FIL),15),'drill')">${tw('中')}</button>
+    <button class="btn" onclick="FIL.topic='${c}';FIL.d=${d};FIL.diff='hard';FIL.only='all';sFil();startSession(pickN(poolOf(FIL),15),'drill')">${tw('難')}</button>
+   </div></div>`;
+  const sib=Object.keys(SYL.topics).filter(x=>x[1]===c[1]).sort();
+  const i=sib.indexOf(c);
+  h+=`<div class="qnav">${i>0?`<button class="btn" onclick="go('topic',{code:'${sib[i-1]}'})">← ${tw(SYL.topics[sib[i-1]].zh)}</button>`:''}
+   ${i<sib.length-1?`<button class="btn" onclick="go('topic',{code:'${sib[i+1]}'})">${tw(SYL.topics[sib[i+1]].zh)} →</button>`:''}</div>`;
+  return el(h);
+}
+function pickN(pool,n){
+  const p=pool.slice();
+  // 優先未練過 + 錯題
+  p.sort((a,b)=>{
+    const sa=qStat(a.i),sb=qStat(b.i);
+    const wa=(WR[a.i]?-2:0)+(sa.n?1:-1), wb=(WR[b.i]?-2:0)+(sb.n?1:-1);
+    return wa-wb||Math.random()-.5;
+  });
+  return p.slice(0,n);
+}
+/* ---------- 刷題設定 ---------- */
+function vDrill(){
+  const pool=poolOf(FIL);
+  const topics=FIL.d?Object.keys(SYL.topics).filter(c=>c.startsWith('D'+FIL.d)).sort():[];
+  let h=`<h1>✍️ ${tw('刷題練習')}</h1>
+  <div class="card">
+   <label class="fl">${tw('領域')}</label>
+   <div class="row"><span class="chip ${!FIL.d?'on':''}" onclick="FIL.d=0;FIL.topic='';sFil();render()">${tw('全部')}</span>
+   ${[1,2,3,4,5].map(d=>`<span class="chip ${FIL.d===d?'on':''}" onclick="FIL.d=${d};FIL.topic='';sFil();render()">D${d} ${tw(SYL.dom[d].zh)}${SYL.dom[d].core?'⭐':''}</span>`).join('')}</div>
+   ${topics.length?`<label class="fl">${tw('主題')}</label>
+   <select class="f" onchange="FIL.topic=this.value;sFil();render()">
+    <option value="">${tw('全部主題')}</option>
+    ${topics.map(c=>`<option value="${c}" ${FIL.topic===c?'selected':''}>${c} ${tw(SYL.topics[c].zh)}（${BANK.filter(q=>topicOf(q)===c).length}）</option>`).join('')}
+   </select>`:''}
+   <label class="fl">${tw('難度（易／中／難）')}</label>
+   <div class="row">
+    ${[['all','全部'],['easy','易 Easy'],['medium','中 Moderate'],['hard','難 Difficult/Expert']].map(([k,t])=>
+      `<span class="chip ${FIL.diff===k?'on':''} ${k!=='all'?k:''}" onclick="FIL.diff='${k}';sFil();render()">${tw(t)}</span>`).join('')}
+   </div>
+   <label class="fl">${tw('題庫來源')}</label>
+   <div class="row">
+    ${[['all','全部'],['qae','官方練習題'],['sim','模擬題庫'],['ai','生成式 AI 模擬題']].map(([k,t])=>
+      `<span class="chip ${FIL.src===k?'on':''} ${k==='ai'?'ai':''}" onclick="FIL.src='${k}';sFil();render()">${tw(t)}</span>`).join('')}
+   </div>
+   <label class="fl">${tw('範圍')}</label>
+   <div class="row">
+    ${[['all','全部'],['new','只練沒做過'],['wrong','只練錯題'],['weak','只練正確率 <70%']].map(([k,t])=>
+      `<span class="chip ${FIL.only===k?'on':''}" onclick="FIL.only='${k}';sFil();render()">${tw(t)}</span>`).join('')}
+   </div>
+   <label class="fl">${tw('本輪題數')}</label>
+   <div class="row">${[10,20,30,50,100].map(n=>`<span class="chip ${FIL.n===n?'on':''}" onclick="FIL.n=${n};sFil();render()">${n}</span>`).join('')}</div>
+   <div class="notice sm" style="margin-top:12px">${tw('符合條件：')}<b>${pool.length}</b> ${tw('題')}　|　${tw('將抽出')} <b>${Math.min(FIL.n,pool.length)}</b> ${tw('題（優先未練與錯題）')}</div>
+   <div class="row" style="margin-top:12px">
+    <button class="btn pri" onclick="startSession(pickN(poolOf(FIL),FIL.n),'drill')" ${pool.length?'':'disabled'}>${tw('開始練習')}</button>
+    <button class="btn" onclick="startSession(shuffle(poolOf(FIL)).slice(0,FIL.n),'drill')" ${pool.length?'':'disabled'}>${tw('隨機抽題')}</button>
+   </div>
+  </div>
+  <div class="card"><b>${tw('顯示設定')}</b>
+   <p class="sm mut">${tw('目前語言：')}<b>${L('繁體中文','简体中文','English')}</b>　${tw('中英對照：')}<b>${ST.bi?tw('開'):tw('關')}</b>
+   　${tw('（右上角可切換；考場只有簡體與英文）')}</p></div>`;
+  return el(h);
+}
+/* ---------- 生成式 AI 專區 ---------- */
+function vAI(){
+  let h=`<h1>🤖 ${tw('生成式 AI 新增考題')}</h1>
+  <div class="notice blue">${tw('以下 <b>'+AIQ.length+' 題</b>全部為<b>自撰模擬試題</b>（標註「今年有考」的生成式 AI 相關考點），<b>非 ISACA 官方題目</b>，用於補足傳統題庫未涵蓋的 AI 治理、Shadow AI、提示注入、AI 代理權限、MLOps 變更管理等新題型。')}</div>
+  <div class="card" style="margin-top:12px"><b>${tw('為什麼要練這些？')}</b>
+   <ul class="pt sm">
+    <li>${tw('ISACA 的任務聲明第 7 項與第 43 項已明確涵蓋<b>自動化／決策系統的影響</b>與<b>新興技術的機會與風險</b>。')}</li>
+    <li>${tw('實際考題會把 AI 包裝成既有考點：治理（政策與清冊）、第三方管理（合約與訓練資料）、資料分類（RAG 權限）、變更管理（模型部署）、安全（提示注入、DLP）。')}</li>
+    <li>${tw('答題邏輯不變：先治理後控制、責任不可移轉、預防優於偵測、稽核師只評估不執行。')}</li>
+   </ul></div>
+  <div class="grid g3" style="margin-top:12px">
+   <button class="card" onclick="startSession(shuffle(AIQ.slice()),'drill')"><b>${tw('全部練一遍')}</b><div class="xs mut">${AIQ.length} ${tw('題')}</div></button>
+   <button class="card" onclick="startSession(shuffle(AIQ.filter(q=>q.d===5)),'drill')"><b>${tw('只練 D5 安全')}</b><div class="xs mut">${AIQ.filter(q=>q.d===5).length} ${tw('題')}</div></button>
+   <button class="card" onclick="startSession(shuffle(AIQ.filter(q=>q.d===2)),'drill')"><b>${tw('只練 D2 治理')}</b><div class="xs mut">${AIQ.filter(q=>q.d===2).length} ${tw('題')}</div></button>
+  </div>
+  <h2>${tw('題目清單')}</h2><div class="card">`;
+  AIQ.forEach((q,i)=>{
+    h+=`<div style="padding:9px 0;border-bottom:1px solid var(--line)">
+     <div class="row xs mut"><span class="chip" style="border-color:${DOMC[q.d]};color:${DOMC[q.d]}">D${q.d}</span>
+      <span class="chip ${q.f}">${tw(DIFFZH[q.f])}</span><span class="chip">${topicName(topicOf(q))}</span></div>
+     <div class="sm" style="margin-top:4px">${i+1}. ${esc(qMain(q))}</div>
+     <button class="btn sm" style="margin-top:6px" onclick="startSession([AIQ[${i}]],'drill')">${tw('作答')}</button></div>`;
+  });
+  h+='</div>';
+  return el(h);
+}
+/* ---------- 錯題本 ---------- */
+function vWrong(){
+  const ids=Object.keys(WR);
+  const list=BANK.filter(q=>WR[q.i]);
+  let h=`<h1>🔁 ${tw('錯題本')}</h1>
+  <div class="notice sm">${tw('答對 2 次後自動移出錯題本（間隔複習）。建議每天先清錯題再練新題。')}</div>
+  <div class="grid g3" style="margin-top:12px">
+   <div class="stat"><small>${tw('待清錯題')}</small><b style="color:var(--bad)">${list.length}</b></div>
+   <div class="stat"><small>D4＋D5</small><b>${list.filter(q=>q.d>=4).length}</b></div>
+   <div class="stat"><small>${tw('難題')}</small><b>${list.filter(q=>q.f==='hard').length}</b></div>
+  </div>`;
+  if(!list.length)return el(h+`<div class="card" style="margin-top:12px">✨ ${tw('目前沒有錯題，去刷題吧！')} <button class="btn pri" onclick="go('drill')">${tw('開始刷題')}</button></div>`);
+  h+=`<div class="row" style="margin-top:12px">
+   <button class="btn pri" onclick="startSession(shuffle(BANK.filter(q=>WR[q.i])).slice(0,30),'drill')">${tw('複習 30 題')}</button>
+   <button class="btn" onclick="startSession(shuffle(BANK.filter(q=>WR[q.i]&&q.d>=4)),'drill')">${tw('只複習 D4＋D5')}</button>
+   <button class="btn" onclick="exportWrongDoc()">📄 ${tw('輸出錯題 Word')}</button>
+   <button class="btn" onclick="if(confirm(tw('確定清空錯題本？'))){WR={};sWrong();render()}">${tw('清空')}</button>
+  </div>
+  <h2>${tw('錯題清單')}</h2><div class="card">`;
+  list.slice(0,200).forEach(q=>{
+    const s=qStat(q.i);
+    h+=`<div style="padding:10px 0;border-bottom:1px solid var(--line)">
+     <div class="row xs"><span class="chip" style="border-color:${DOMC[q.d]};color:${DOMC[q.d]}">D${q.d}</span>
+      <span class="chip ${q.f}">${tw(DIFFZH[q.f])}</span><span class="chip">${topicName(topicOf(q))}</span>
+      <span class="chip">${tw('答對')} ${s.ok}/${s.n}</span></div>
+     <div class="sm" style="margin-top:4px">${esc(qMain(q)).slice(0,150)}</div>
+     <button class="btn sm" style="margin-top:6px" onclick="startSession([BANK.find(x=>x.i==='${q.i}')],'drill')">${tw('重做')}</button>
+    </div>`;
+  });
+  h+='</div>';
+  return el(h);
+}
+/* ---------- 統計 ---------- */
+function vStats(){
+  const a=allStat();
+  let h=`<h1>📊 ${tw('學習統計')}</h1>
+  <div class="grid g4">
+   <div class="stat"><small>${tw('練過題數')}</small><b>${a.seen}<span class="xs mut">/${a.tot}</span></b></div>
+   <div class="stat"><small>${tw('作答次數')}</small><b>${a.n}</b></div>
+   <div class="stat"><small>${tw('正確率')}</small><b style="color:${a.rate>=70?'var(--ok)':'var(--warn)'}">${a.rate}%</b></div>
+   <div class="stat"><small>${tw('模考次數')}</small><b>${HX.length}</b></div>
+  </div>
+  <h2>${tw('各領域正確率')}</h2><div class="card">`;
+  [1,2,3,4,5].forEach(d=>{
+    const s=domStat(d),D=SYL.dom[d];
+    h+=`<div style="margin:10px 0">
+     <div class="row" style="justify-content:space-between"><b style="color:${DOMC[d]}">D${d} ${tw(D.zh)}${D.core?' ⭐':''}</b>
+      <span class="sm">${s.n?`<b style="color:${s.rate>=70?'var(--ok)':'var(--bad)'}">${s.rate}%</b>`:'<span class="mut">—</span>'} <span class="mut xs">(${s.ok}/${s.n})</span></span></div>
+     <div class="bar"><i style="width:${s.rate}%;background:${s.rate>=70?'var(--ok)':'var(--bad)'}"></i></div>
+     <div class="xs mut">${tw('覆蓋')} ${s.seen}/${s.tot}（${pct(s.seen,s.tot)}%）
+      ${s.n&&s.rate<70?`<button class="btn sm" style="margin-left:6px" onclick="FIL.d=${d};FIL.only='weak';sFil();go('drill')">${tw('補強')}</button>`:''}</div>
+    </div>`;
+  });
+  h+='</div>';
+  h+=`<h2>${tw('最弱主題 Top 10')}</h2><div class="card">`;
+  const tp={};
+  BANK.forEach(q=>{const s=PG[q.i];if(!s||!s.n)return;const c=topicOf(q);tp[c]=tp[c]||{n:0,ok:0};tp[c].n+=s.n;tp[c].ok+=s.ok});
+  const weak=Object.keys(tp).filter(c=>SYL.topics[c]&&tp[c].n>=3).map(c=>({c:c,r:pct(tp[c].ok,tp[c].n),n:tp[c].n}))
+    .sort((x,y)=>x.r-y.r).slice(0,10);
+  if(!weak.length)h+=`<p class="mut sm">${tw('資料不足，先練一些題目（每主題至少 3 次作答）。')}</p>`;
+  weak.forEach(w=>{h+=`<div class="row" style="justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)">
+   <span class="sm">${w.c} ${topicName(w.c)}</span>
+   <span class="row"><b style="color:${w.r>=70?'var(--ok)':'var(--bad)'}">${w.r}%</b>
+   <button class="btn sm" onclick="FIL.topic='${w.c}';FIL.d=${+w.c[1]};FIL.only='all';FIL.diff='all';sFil();go('drill')">${tw('練')}</button></span></div>`});
+  h+='</div>';
+  if(HX.length){
+    h+=`<h2>${tw('模考趨勢')}</h2><div class="card"><table class="t">
+    <tr><th>${tw('時間')}</th><th>${tw('題數')}</th><th>${tw('正確率')}</th><th>${tw('估分')}</th><th>D4</th><th>D5</th><th></th></tr>`;
+    HX.forEach((r,i)=>{const p4=r.perDom[4]||{n:0,ok:0},p5=r.perDom[5]||{n:0,ok:0};
+      h+=`<tr><td class="sm">${new Date(r.ts).toLocaleDateString()}</td><td>${r.n}</td>
+      <td><b style="color:${r.rate>=70?'var(--ok)':'var(--bad)'}">${r.rate}%</b></td><td>${r.score}</td>
+      <td>${pct(p4.ok,p4.n)}%</td><td>${pct(p5.ok,p5.n)}%</td>
+      <td><button class="btn sm" onclick="exportHx(${i})">Word</button></td></tr>`});
+    h+='</table></div>';
+  }
+  h+=`<div class="qnav"><button class="btn" onclick="if(confirm(tw('確定清除所有學習紀錄？此動作無法復原。'))){PG={};WR={};HX=[];sProg();sWrong();save('history',[]);render()}">${tw('清除所有紀錄')}</button></div>`;
+  return el(h);
+}
+/* ---------- 名詞表 ---------- */
+let GQ='';
+function vGloss(){
+  const q=GQ.trim().toLowerCase();
+  const list=q?GLOSS.filter(g=>g.e.toLowerCase().includes(q)||g.z.includes(GQ)||(g.s&&g.s.includes(GQ))):GLOSS;
+  let h=`<h1>📖 ${tw('CISA 中英名詞表')}</h1>
+  <p class="mut sm">${tw('ISACA 官方 CISA Exam Terminology List（共 '+GLOSS.length+' 條）。© ISACA, All rights reserved. 僅供個人備考使用。')}</p>
+  <input class="f" placeholder="${tw('搜尋英文或中文…例如 sampling、抽樣')}" value="${esc(GQ)}" oninput="GQ=this.value;renderGloss()">
+  <div class="row" style="margin:8px 0">
+   <span class="chip">${tw('顯示')} ${list.length} ${tw('條')}</span>
+   <span class="chip" onclick="GQ='';renderGloss()">${tw('清除')}</span>
+   <span class="chip ${ST.lang==='zs'?'on':''}" onclick="setLang(ST.lang==='zs'?'zt':'zs')">${tw('繁／簡切換')}</span>
+  </div>
+  <div id="glist">${glossList(list)}</div>`;
+  return el(h);
+}
+function glossList(list){
+  return `<div class="glist">${list.slice(0,900).map(g=>
+    `<div class="gitem"><b>${esc(g.e)}</b><span>${esc(ST.lang==='zs'?(g.s||g.z):g.z)}</span></div>`).join('')}
+    ${list.length>900?`<div class="gitem mut">${tw('僅顯示前 900 條，請用搜尋縮小範圍')}</div>`:''}</div>`;
+}
+function renderGloss(){
+  const q=GQ.trim().toLowerCase();
+  const list=q?GLOSS.filter(g=>g.e.toLowerCase().includes(q)||g.z.includes(GQ)||(g.s&&g.s.includes(GQ))):GLOSS;
+  const t=$('#glist'); if(t)t.innerHTML=glossList(list);
+}
+/* ---------- 控制類型練習 ---------- */
+let CA={};
+function vCtrl(){
+  const C=SYL.ctrl;
+  let h=`<h1>🧩 ${tw('控制類型與功能練習')}</h1>
+  <div class="notice blue sm">${tw(C.purpose)}</div>
+  <div class="grid g3" style="margin-top:12px">`;
+  C.types.forEach(t=>h+=`<div class="card"><b>${tw(t.zh)}</b><div class="xs mut">${esc(t.en)}</div><p class="sm">${tw(t.d)}</p></div>`);
+  h+=`</div>
+  <div class="card" style="margin-top:12px"><b>${tw('六大控制功能')}</b>
+   <div class="kw" style="margin-top:8px">${C.func.map(f=>`<span>${tw(f.zh)} <b>${esc(f.en)}</b></span>`).join('')}</div>
+   <p class="sm mut">${tw('口訣：預防擋下來、偵測抓到你、威懾嚇跑你、糾正修回來、恢復救回來、補償替代用。')}</p></div>
+  <h2>${tw('練習題：下列各項最主要歸類於哪個控制？')}</h2>
+  <div class="card">`;
+  C.items.forEach((it,i)=>{
+    const a=CA[i]||{};
+    const okT=a.t&&a.t===it[1], okF=a.f&&a.f===it[2];
+    h+=`<div class="ctrlq">
+     <div><b>${tw(it[0])}</b>${a.show?` <span class="sm" style="color:${okT&&okF?'var(--ok)':'var(--bad)'}">
+       ${okT&&okF?'✓':'✗ '+tw('正解')+'：'+tw(C.types.find(x=>x.k===it[1]).zh)+' / '+tw(C.func.find(x=>x.k===it[2]).zh)}</span>`:''}</div>
+     <select class="f" onchange="CA[${i}]=Object.assign(CA[${i}]||{},{t:this.value});">
+      <option value="">${tw('類別…')}</option>${C.types.map(t=>`<option value="${t.k}" ${a.t===t.k?'selected':''}>${tw(t.zh)}</option>`).join('')}</select>
+     <select class="f" onchange="CA[${i}]=Object.assign(CA[${i}]||{},{f:this.value});">
+      <option value="">${tw('功能…')}</option>${C.func.map(f=>`<option value="${f.k}" ${a.f===f.k?'selected':''}>${tw(f.zh)}</option>`).join('')}</select>
+    </div>`;
+  });
+  const done=Object.keys(CA).filter(k=>CA[k].show).length;
+  const right=SYL.ctrl.items.filter((it,i)=>CA[i]&&CA[i].show&&CA[i].t===it[1]&&CA[i].f===it[2]).length;
+  h+=`</div><div class="qnav">
+   <button class="btn pri" onclick="ctrlCheck()">${tw('批改')}</button>
+   <button class="btn" onclick="CA={};render()">${tw('重做')}</button>
+   ${done?`<span class="chip ${right===SYL.ctrl.items.length?'on':''}">${tw('得分')} ${right}/${SYL.ctrl.items.length}</span>`:''}
+  </div>`;
+  return el(h);
+}
+function ctrlCheck(){SYL.ctrl.items.forEach((it,i)=>{CA[i]=Object.assign(CA[i]||{},{show:true})});render()}
+/* ---------- 影片教材 ---------- */
+function vVideo(){
+  const all=(SYL.videos||[]).concat(VID);
+  let h=`<h1>🎬 ${tw('影片教材（僅連結）')}</h1>
+  <div class="notice sm">${tw('影片僅提供外部連結（點擊於 YouTube 開啟），主題標題以<b>繁體中文</b>標示並對應考綱代碼。系列為「艾威培訓 CISA 28 版最新專項精講」。')}</div>
+  <div class="vlist" style="margin-top:12px">`;
+  if(!all.length)h+=`<p class="mut sm">${tw('尚未加入影片。')}</p>`;
+  all.forEach((v,i)=>{
+    const t=SYL.topics[v.topic];
+    h+=`<a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">
+     <em>▶</em><span><b>${esc(v.t)}</b>
+     <small>${v.topic?`${esc(v.topic)}${t?' · '+tw(t.zh):''}`:''} ${v.src?'· '+esc(v.src):''}
+     ${SYL.vnote&&SYL.vnote[v.topic]?'· 📝 '+tw('已附精講筆記'):''}</small></span></a>`;
+  });
+  h+=`</div>
+  <div class="card" style="margin-top:12px"><h3 style="margin-top:0">${tw('新增影片連結')}</h3>
+   <p class="sm mut">${tw('貼上 YouTube 網址，填入繁體中文標題並選擇對應考綱主題即可掛到該節點（儲存在本機）。')}</p>
+   <label class="fl">${tw('YouTube 網址或影片 ID')}</label><input class="f" id="vurl" placeholder="https://www.youtube.com/watch?v=...">
+   <label class="fl">${tw('影片主題（繁體中文）')}</label><input class="f" id="vtt" placeholder="${tw('例如：CISA 28 版專項精講｜資料庫管理－領域 4')}">
+   <label class="fl">${tw('對應考綱主題')}</label>
+   <select class="f" id="vtopic"><option value="">${tw('（不指定）')}</option>
+    ${Object.keys(SYL.topics).sort().map(c=>`<option value="${c}">${c} ${tw(SYL.topics[c].zh)}</option>`).join('')}</select>
+   <div class="row" style="margin-top:12px"><button class="btn pri" onclick="addVid()">${tw('加入')}</button>
+    <button class="btn" onclick="expVid()">${tw('匯出 JSON')}</button>
+    <button class="btn" onclick="$('#vimp').click()">${tw('匯入 JSON')}</button>
+    <input type="file" id="vimp" accept=".json" class="hide" onchange="impVid(this)">
+   </div>
+   ${VID.length?`<h3>${tw('我加入的影片')}</h3>${VID.map((v,i)=>`<div class="row sm" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0">
+     <span>${esc(v.t)} <span class="mut xs">${esc(v.topic||'')}</span></span>
+     <button class="btn sm" onclick="VID.splice(${i},1);save('videos',VID);render()">${tw('刪除')}</button></div>`).join('')}`:''}
+  </div>`;
+  return el(h);
+}
+function addVid(){
+  const u=$('#vurl').value.trim(), t=$('#vtt').value.trim(), c=$('#vtopic').value;
+  const m=u.match(/[\w-]{11}/);
+  if(!m||!t){toast(tw('請填入有效網址與標題'));return}
+  VID.push({id:m[0],t:t,topic:c,dom:c?+c[1]:0,src:tw('自行加入')});
+  save('videos',VID); toast(tw('已加入')); render();
+}
+function expVid(){dl(new Blob([JSON.stringify(VID,null,2)],{type:'application/json'}),'cisa-videos.json')}
+function impVid(inp){
+  const f=inp.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{const a=JSON.parse(r.result);if(Array.isArray(a)){VID=VID.concat(a);save('videos',VID);toast(tw('已匯入'));render()}}catch(e){toast(tw('檔案格式錯誤'))}};
+  r.readAsText(f);
+}
+/* ---------- 考試提醒 ---------- */
+function vRemind(){
+  const R=SYL.remind;
+  let h=`<h1>⚠️ ${tw('考試提醒')}</h1>`;
+  h+=`<div class="notice red"><b>${tw(R.lang.h)}</b><ul class="pt">${R.lang.b.map(x=>`<li>${md(tw(x))}</li>`).join('')}</ul></div>`;
+  h+=`<div class="notice" style="margin-top:12px"><b>${tw(R.home.h)}</b><ul class="pt">${R.home.b.map(x=>`<li>${md(tw(x))}</li>`).join('')}</ul></div>`;
+  h+=`<div class="notice blue" style="margin-top:12px"><b>${tw(R.exam.h)}</b><ul class="pt">${R.exam.b.map(x=>`<li>${md(tw(x))}</li>`).join('')}</ul></div>`;
+  h+=`<div class="card" style="margin-top:12px"><h3 style="margin-top:0">🔗 ${tw('報名與官方連結')}</h3><div class="vlist">`;
+  SYL.links.forEach(l=>h+=`<a href="${esc(l.u)}" target="_blank" rel="noopener"><em>🔗</em><span><b>${tw(l.t)}</b><small>${tw(l.d)}</small></span></a>`);
+  h+=`</div><p class="xs mut">${tw('連結將開啟 ISACA 官方網站；報名、考期與費用請以官網公告為準。')}</p></div>`;
+  return el(h);
+}
+/* ---------- 設定 / 更多 ---------- */
+function vMore(){
+  let h=`<h1>⋯ ${tw('更多功能')}</h1><div class="grid g2">`;
+  NAV.forEach(n=>{ if(['home','map','drill','exam'].includes(n.k))return;
+    h+=`<button class="card" style="text-align:left" onclick="go('${n.k}')"><b>${n.i} ${tw(n.t)}</b></button>`});
+  h+='</div>';
+  return el(h);
+}
+function vSet(){
+  const a=allStat();
+  let h=`<h1>⚙️ ${tw('設定')}</h1>
+  <div class="card"><h3 style="margin-top:0">${tw('顯示語言')}</h3>
+   <div class="row">${[['zt','繁體中文'],['zs','簡體中文（考場用語）'],['en','English']].map(([k,t])=>
+    `<span class="chip ${ST.lang===k?'on':''}" onclick="setLang('${k}')">${t}</span>`).join('')}</div>
+   <p class="sm mut">${tw('CISA 考試僅提供簡體中文與英文。繁體內容為本系統整理，供理解用。')}</p>
+   <h3>${tw('中英對照')}</h3>
+   <div class="row"><span class="chip ${ST.bi?'on':''}" onclick="toggleBi()">${ST.bi?tw('已開啟'):tw('已關閉')}</span></div>
+   <h3>${tw('外觀')}</h3>
+   <div class="row"><span class="chip ${ST.theme==='dark'?'on':''}" onclick="ST.theme='dark';sState();applyTheme();render()">${tw('深色')}</span>
+   <span class="chip ${ST.theme==='light'?'on':''}" onclick="ST.theme='light';sState();applyTheme();render()">${tw('淺色')}</span></div>
+  </div>
+  <div class="card"><h3 style="margin-top:0">${tw('資料備份')}</h3>
+   <p class="sm mut">${tw('學習紀錄儲存在此裝置的瀏覽器中。換裝置請先匯出再匯入。')}</p>
+   <div class="row"><button class="btn" onclick="expAll()">${tw('匯出學習紀錄')}</button>
+   <button class="btn" onclick="$('#aimp').click()">${tw('匯入')}</button>
+   <input type="file" id="aimp" accept=".json" class="hide" onchange="impAll(this)"></div>
+  </div>
+  <div class="card"><h3 style="margin-top:0">${tw('關於與資料來源')}</h3>
+   <ul class="pt sm">
+    <li>${tw('題庫：官方練習題 '+BANK.filter(q=>q.s==='qae').length+' 題（含 Easy／Moderate／Difficult／Expert 四級難度與中英對照）、模擬題庫 '+BANK.filter(q=>q.s==='sim').length+' 題（附中文詳解）、自撰生成式 AI 模擬試題 '+AIQ.length+' 題。')}</li>
+    <li>${tw('名詞表：ISACA CISA Exam Terminology List，共 '+GLOSS.length+' 條，© ISACA。')}</li>
+    <li>${tw('考綱架構：5 大領域、60 個主題、43 項任務聲明，含頁碼與建議時間。')}</li>
+    <li>${tw('影片：艾威培訓 CISA 28 版最新專項精講（僅連結，標題繁體中文）。')}</li>
+    <li>${tw('本系統為個人備考用途整理，非 ISACA 官方產品；模擬試題已明確標註。')}</li>
+   </ul>
+   <p class="xs mut">${tw('離線可用（PWA）：可加入主畫面，無網路亦能刷題。')}　v1.0</p>
+  </div>`;
+  return el(h);
+}
+function expAll(){
+  dl(new Blob([JSON.stringify({state:ST,progress:PG,wrong:WR,history:HX,plan:PLAN,videos:VID},null,2)],
+    {type:'application/json'}),'cisa-backup-'+new Date().toISOString().slice(0,10)+'.json');
+}
+function impAll(inp){
+  const f=inp.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{const o=JSON.parse(r.result);
+    if(o.progress){PG=o.progress;sProg()} if(o.wrong){WR=o.wrong;sWrong()}
+    if(o.history){HX=o.history;save('history',HX)} if(o.plan){PLAN=o.plan;save('plan',PLAN)}
+    if(o.videos){VID=o.videos;save('videos',VID)} if(o.state){ST=Object.assign(ST,o.state);sState()}
+    toast(tw('已匯入')); applyTheme(); syncHead(); render();
+  }catch(e){toast(tw('檔案格式錯誤'))}};
+  r.readAsText(f);
+}
+function dl(blob,name){
+  const u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+</script>
+<script>
+/* ============================================================
+   Word (.docx) 匯出 — 純前端、無外部套件
+   自建 ZIP（STORE）+ 最小 OOXML；錯題解析以紅色文字呈現
+   ============================================================ */
+const ENC=new TextEncoder();
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRCT[(c^u8[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipStore(files){ // files:[{name,data:Uint8Array}]
+  const parts=[],cen=[];let off=0;
+  const dt=new Date(), dosT=((dt.getHours()<<11)|(dt.getMinutes()<<5)|(dt.getSeconds()/2|0))&0xFFFF;
+  const dosD=(((dt.getFullYear()-1980)<<9)|((dt.getMonth()+1)<<5)|dt.getDate())&0xFFFF;
+  for(const f of files){
+    const nm=ENC.encode(f.name), d=f.data, c=crc32(d);
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);
+    lh.setUint16(8,0,true);lh.setUint16(10,dosT,true);lh.setUint16(12,dosD,true);
+    lh.setUint32(14,c,true);lh.setUint32(18,d.length,true);lh.setUint32(22,d.length,true);
+    lh.setUint16(26,nm.length,true);lh.setUint16(28,0,true);
+    parts.push(new Uint8Array(lh.buffer),nm,d);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);
+    ch.setUint16(10,0,true);ch.setUint16(12,dosT,true);ch.setUint16(14,dosD,true);
+    ch.setUint32(16,c,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);
+    ch.setUint16(28,nm.length,true);ch.setUint16(30,0,true);ch.setUint16(32,0,true);
+    ch.setUint16(34,0,true);ch.setUint16(36,0,true);ch.setUint32(38,0,true);ch.setUint32(42,off,true);
+    cen.push(new Uint8Array(ch.buffer),nm);
+    off+=30+nm.length+d.length;
+  }
+  let cs=0; cen.forEach(p=>cs+=p.length);
+  const eo=new DataView(new ArrayBuffer(22));
+  eo.setUint32(0,0x06054b50,true);eo.setUint16(8,files.length,true);eo.setUint16(10,files.length,true);
+  eo.setUint32(12,cs,true);eo.setUint32(16,off,true);eo.setUint16(20,0,true);
+  const all=parts.concat(cen,[new Uint8Array(eo.buffer)]);
+  let tot=0; all.forEach(p=>tot+=p.length);
+  const out=new Uint8Array(tot); let o=0;
+  all.forEach(p=>{out.set(p,o);o+=p.length});
+  return out;
+}
+/* ---- OOXML helpers ---- */
+function xe(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))}
+const RED='C00000', GRN='1F7A4D', GRY='595959', BLU='1F4E79';
+function run(t,o){
+  o=o||{};
+  const rpr=`<w:rPr>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}${o.c?`<w:color w:val="${o.c}"/>`:''}`
+    +`${o.sz?`<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>`:''}${o.u?'<w:u w:val="single"/>':''}</w:rPr>`;
+  const segs=String(t==null?'':t).split('\n');
+  return segs.map((s,i)=>`<w:r>${rpr}${i?'<w:br/>':''}<w:t xml:space="preserve">${xe(s)}</w:t></w:r>`).join('');
+}
+function P(runs,o){
+  o=o||{};
+  const pr=`<w:pPr>${o.style?`<w:pStyle w:val="${o.style}"/>`:''}`
+   +`<w:spacing w:before="${o.before||0}" w:after="${o.after==null?80:o.after}" w:line="276" w:lineRule="auto"/>`
+   +`${o.ind?`<w:ind w:left="${o.ind}"/>`:''}${o.center?'<w:jc w:val="center"/>':''}`
+   +`${o.shd?`<w:shd w:val="clear" w:fill="${o.shd}"/>`:''}`
+   +`${o.bdr?`<w:pBdr><w:left w:val="single" w:sz="18" w:space="6" w:color="${o.bdr}"/></w:pBdr>`:''}</w:pPr>`;
+  return `<w:p>${pr}${Array.isArray(runs)?runs.join(''):runs}</w:p>`;
+}
+function H(t,lvl){return P(run(t,{b:true,sz:lvl===1?34:(lvl===2?28:24),c:lvl===1?BLU:null}),{before:lvl===1?0:200,after:100})}
+function TBL(head,rows,ws){
+  const w=ws||head.map(()=>Math.floor(9000/head.length));
+  const cell=(t,o)=>`<w:tc><w:tcPr><w:tcW w:w="${o.w}" w:type="dxa"/>`
+    +`${o.shd?`<w:shd w:val="clear" w:fill="${o.shd}"/>`:''}<w:tcBorders>`
+    +['top','left','bottom','right'].map(s=>`<w:${s} w:val="single" w:sz="6" w:color="BFBFBF"/>`).join('')
+    +`</w:tcBorders></w:tcPr>${P(run(t,{b:!!o.b,sz:20,c:o.c}),{after:0})}</w:tc>`;
+  let x=`<w:tbl><w:tblPr><w:tblW w:w="9000" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr>`;
+  x+=`<w:tr>${head.map((h,i)=>cell(h,{w:w[i],b:true,shd:'EDF2F9'})).join('')}</w:tr>`;
+  rows.forEach(r=>{x+=`<w:tr>${r.map((c,i)=>cell(typeof c==='object'?c.t:c,{w:w[i],c:typeof c==='object'?c.c:null,b:typeof c==='object'?c.b:false})).join('')}</w:tr>`});
+  return x+'</w:tbl>'+P('',{after:60});
+}
+function buildDocx(bodyXml,title){
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${bodyXml}
+<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>
+</w:body></w:document>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:docDefaults><w:rPrDefault><w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Microsoft JhengHei" w:cs="Calibri"/>
+<w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US" w:eastAsia="zh-TW"/></w:rPr></w:rPrDefault>
+<w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>
+</w:styles>`;
+  const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>
+</Types>`;
+  const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>
+</Relationships>`;
+  const drels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+  const core=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"
+ xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<dc:title>${xe(title)}</dc:title><dc:creator>CISA 備考系統</dc:creator>
+<dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0,19)}Z</dcterms:created></cp:coreProperties>`;
+  const F=(n,s)=>({name:n,data:ENC.encode(s)});
+  return zipStore([F('[Content_Types].xml',ct),F('_rels/.rels',rels),F('docProps/core.xml',core),
+                   F('word/document.xml',doc),F('word/_rels/document.xml.rels',drels),F('word/styles.xml',styles)]);
+}
+/* ---- 題目區塊（錯題紅字） ---- */
+function qBlocks(q,picked,n){
+  const t=SYL.topics[topicOf(q)], good=picked===q.a, b=[];
+  b.push(P([run(`${tw('第')} ${n} ${tw('題')}　`,{b:true,sz:24}),
+            run(`D${q.d} ${t?tw(t.zh):topicOf(q)}｜${tw(DIFFZH[q.f])}｜${srcLabel(q)}${q.s==='ai'?'（'+tw('模擬試題・今年有考')+'）':''}`,{sz:18,c:GRY}),
+            run(good?`　✔ ${tw('答對')}`:`　✘ ${tw('答錯')}`,{b:true,c:good?GRN:RED,sz:22})],
+           {before:180,after:60,bdr:good?GRN:RED,shd:good?'F2F9F5':'FDF2F2'}));
+  b.push(P(run(qMain(q),{b:true})));
+  const sub=qSub(q); if(sub)b.push(P(run(sub,{c:GRY,sz:20})));
+  opts(q).forEach(k=>{
+    const isA=k===q.a, isP=k===picked;
+    const mk=isA?'✔ ':(isP?'✘ ':'　 ');
+    b.push(P([run(mk+k+'. ',{b:isA||isP,c:isA?GRN:(isP?RED:null)}),
+              run(oMain(q,k),{c:isA?GRN:(isP?RED:null),b:isA})],{ind:300,after:30}));
+    const s2=oSub(q,k); if(s2)b.push(P(run(s2,{c:GRY,sz:18}),{ind:480,after:30}));
+  });
+  b.push(P([run(`${tw('正解')}：${q.a}　`,{b:true,c:GRN}),
+            run(picked?`${tw('你的作答')}：${picked}`:tw('未作答'),{b:true,c:good?GRN:RED})],{before:60,after:40}));
+  const ex=eMain(q);
+  if(ex){
+    b.push(P([run(tw('解析')+'：',{b:true,c:good?null:RED}),
+              run(ex.replace(/\*\*/g,''),{c:good?null:RED})],{ind:0,after:40}));
+  }
+  const ex2=eSub(q);
+  if(ex2)b.push(P(run(ex2.replace(/\*\*/g,''),{c:GRY,sz:18}),{after:40}));
+  if(!good&&t&&t.tip)b.push(P([run('💡 '+tw('考點提示')+'：',{b:true,c:RED}),run(tw(t.tip).replace(/\*\*/g,''),{c:RED})],{after:60}));
+  return b.join('');
+}
+/* ---- 匯出：模擬考報告 ---- */
+function exportHx(idx){
+  const r=HX[idx]; if(!r){toast(tw('沒有紀錄'));return}
+  const map={}; BANK.forEach(q=>map[q.i]=q);
+  const items=r.items.map(x=>({q:map[x.i],a:x.a,c:x.c})).filter(x=>x.q);
+  const wrongs=items.filter(x=>x.a!==x.q.a);
+  const pass=r.score>=450;
+  let b='';
+  b+=H(tw('CISA 模擬考檢討報告'),1);
+  b+=P([run(new Date(r.ts).toLocaleString()+'　',{c:GRY,sz:18}),
+        run(tw('本報告由「CISA 備考系統」自動產生；錯題與其解析以紅色文字標示。'),{c:GRY,sz:18})],{after:160});
+  b+=TBL([tw('項目'),tw('內容')],[
+    [tw('考試類型'),r.n>=100?tw('全真模擬考（150 題 / 240 分鐘）'):(r.n>=40?tw('核心加強考（D4＋D5）'):tw('快速模考'))],
+    [tw('作答題數'),`${r.n} ${tw('題')}`],
+    [tw('答對題數'),{t:`${r.right} ${tw('題')}`,c:GRN,b:true}],
+    [tw('答錯／未答'),{t:`${r.n-r.right} ${tw('題')}`,c:RED,b:true}],
+    [tw('正確率'),{t:r.rate+'%',b:true,c:r.rate>=70?GRN:RED}],
+    [tw('量尺估分（450 通過）'),{t:String(r.score)+(pass?'　'+tw('通過'):'　'+tw('未達')),b:true,c:pass?GRN:RED}],
+    [tw('用時 / 限時'),fmtMs(r.used)+' / '+fmtMs(r.limit)],
+    [tw('顯示語言'),L('繁體中文','簡體中文','English')+(ST.bi?tw('（中英對照）'):'')],
+  ],[2600,6400]);
+  b+=H(tw('一、各領域表現'),2);
+  b+=TBL([tw('領域'),tw('題數'),tw('答對'),tw('正確率'),tw('建議')],
+    [1,2,3,4,5].map(d=>{const x=r.perDom[d]||{n:0,ok:0},ra=pct(x.ok,x.n);
+      return [`D${d} ${tw(SYL.dom[d].zh)}${SYL.dom[d].core?' ★':''}`,String(x.n),String(x.ok),
+        {t:ra+'%',b:true,c:ra>=70?GRN:RED},
+        ra>=70?{t:tw('維持'),c:GRN}:{t:tw('需補強：回頭複習該領域教材與錯題'),c:RED}]}),
+    [2900,900,900,1000,3300]);
+  b+=H(tw('二、錯題逐題檢討（紅字為重點）'),2);
+  if(!wrongs.length)b+=P(run(tw('本次全部答對，無錯題。'),{c:GRN,b:true}));
+  wrongs.forEach((x,i)=>{b+=qBlocks(x.q,x.a,i+1)});
+  b+=H(tw('三、答對題目索引'),2);
+  const rights=items.filter(x=>x.a===x.q.a);
+  if(rights.length){
+    b+=TBL([tw('題號'),tw('領域／主題'),tw('難度'),tw('答案')],
+      rights.map((x,i)=>[String(i+1),`D${x.q.d} ${topicName(topicOf(x.q))}`,tw(DIFFZH[x.q.f]),x.q.a]),
+      [900,5200,1400,1500]);
+  } else b+=P(run(tw('無'),{c:GRY}));
+  b+=P(run('— '+tw('本報告內含之官方練習題與名詞表版權屬 ISACA 所有；生成式 AI 題目為自撰模擬試題。僅供個人備考複習使用。'),{c:GRY,sz:16}),{before:200});
+  const u8=buildDocx(b,tw('CISA 模擬考檢討報告'));
+  dl(new Blob([u8],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),
+     'CISA_模擬考檢討_'+new Date(r.ts).toISOString().slice(0,10)+'_'+r.rate+'%.docx');
+  toast(tw('已輸出 Word 檔'));
+}
+/* ---- 匯出：錯題本 ---- */
+function exportWrongDoc(){
+  const list=BANK.filter(q=>WR[q.i]);
+  if(!list.length){toast(tw('沒有錯題'));return}
+  let b=H(tw('CISA 錯題複習手冊'),1);
+  b+=P([run(new Date().toLocaleString()+'　',{c:GRY,sz:18}),
+        run(tw('共 ')+list.length+tw(' 題；每題解析以紅色文字標示，可列印隨身複習。'),{c:GRY,sz:18})],{after:160});
+  b+=TBL([tw('領域'),tw('錯題數')],[1,2,3,4,5].map(d=>[`D${d} ${tw(SYL.dom[d].zh)}`,
+    {t:String(list.filter(q=>q.d===d).length),b:true,c:RED}]),[6400,2600]);
+  [1,2,3,4,5].forEach(d=>{
+    const dl2=list.filter(q=>q.d===d); if(!dl2.length)return;
+    b+=H(`D${d} ${tw(SYL.dom[d].zh)}（${dl2.length}）`,2);
+    dl2.forEach((q,i)=>{b+=qBlocks(q,null,i+1)});
+  });
+  const u8=buildDocx(b,tw('CISA 錯題複習手冊'));
+  dl(new Blob([u8],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),
+     'CISA_錯題手冊_'+new Date().toISOString().slice(0,10)+'.docx');
+  toast(tw('已輸出 Word 檔'));
+}
+/* ============================================================
+   啟動
+   ============================================================ */
+applyTheme(); syncHead();
+(function(){
+  const h=location.hash.replace('#','');
+  if(h){const [v,x]=h.split('/'); RT={v:v,p:x?(x[0]==='d'?{d:+x.slice(1)}:{code:x}):{}};}
+  else if(!Object.keys(PG).length) RT={v:'start',p:{}};
+  render();
+})();
+document.addEventListener('keydown',e=>{
+  if(!QS||e.metaKey||e.ctrlKey||/input|select|textarea/i.test(e.target.tagName))return;
+  const q=QS.list[QS.idx];
+  if(/^[1-5]$/.test(e.key)){const k=opts(q)[+e.key-1]; if(k)pick(q.i,k)}
+  else if(/^[a-eA-E]$/.test(e.key)){const k=e.key.toUpperCase(); if(opts(q).includes(k))pick(q.i,k)}
+  else if(e.key==='ArrowRight'||e.key==='Enter')nextQ();
+  else if(e.key==='ArrowLeft')prevQ();
+});
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+let BIP=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;
+  const t=$('#toast');t.textContent=tw('可將本系統加入主畫面離線使用（設定 → 安裝）');t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),3500);});
+window.addEventListener('beforeunload',e=>{ if(QS&&QS.mode==='exam'&&!QS.done){e.preventDefault();e.returnValue=''} });
+</script>
+<footer>
+ CISA 備考系統 v1.0　|　題庫與名詞表版權屬 ISACA 所有，生成式 AI 題目為自撰模擬試題　|　離線可用（PWA）
+</footer>
+</body>
+</html>
